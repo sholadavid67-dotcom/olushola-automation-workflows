@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "AI & n8n Workflows by Olushola David Omoshowon",
+    "author": {
+      "@type": "Person",
+      "name": "Olushola David Omoshowon",
+      "alternateName": <"Olushola Omoshowon", "Olushola Automation">,
+      "url": "https://olusholaautomation.com.ng"
+    },
+    "itemListElement": <
+      { "@type": "ListItem", "position": 1, "name": "Multimodal WhatsApp AI Sales Agent", "image": "https://olusholaautomation.com.ng/whatsapp-ai-agent.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+      { "@type": "ListItem", "position": 2, "name": "Two-Lock AI Bank Transfer Verifier", "image": "https://olusholaautomation.com.ng/bank-transfer-verifier.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+      { "@type": "ListItem", "position": 3, "name": "24/7 Web AI Sales & Booking Agent", "image": "https://olusholaautomation.com.ng/ai-sales-agent.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+      { "@type": "ListItem", "position": 4, "name": "AI Receipt Auditor & Cashflow Ledger", "image": "https://olusholaautomation.com.ng/finance-ledger.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+      { "@type": "ListItem", "position": 5, "name": "Zero-Latency Lead & Roadmap Engine", "image": "https://olusholaautomation.com.ng/lead-intake.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+      { "@type": "ListItem", "position": 6, "name": "3-Stage Event & Gate Check-In Suite", "image": "https://olusholaautomation.com.ng/event-suite.png", "url": "https://olusholaautomation.com.ng/#portfolio" }
+    >
+  }
+  </script>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olushola David Omoshowon — AI Agents & Workflow Automation | Olushola Automation</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050914; --bg-alt: #080f21; --card: #0c152c;
+      --border: rgba(56, 189, 248, 0.16); --border-strong: rgba(56, 189, 248, 0.36);
+      --primary: #2563eb; --primary-bright: #38bdf8; --primary-dim: rgba(37, 99, 235, 0.14);
+      --text: #f8fafc; --muted: #94a3b8; --dim: #64748b; --radius: 18px; --max: 1180px;
+      --chat--color-primary: #2563eb; --chat--color-secondary: #38bdf8;
+      --chat--color-dark: #050914; --chat--color-light: #0c152c;
+      --chat--header--background: #080f21; --chat--header--color: #f8fafc;
+      --chat--message--bot--background: #111d3a; --chat--message--bot--color: #f8fafc;
+      --chat--message--user--background: #2563eb; --chat--message--user--color: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; background-image: radial-gradient(circle at 15% 10%, rgba(37,99,235,0.14), transparent 38%), radial-gradient(circle at 85% 30%, rgba(56,189,248,0.08), transparent 42%); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 90; background: rgba(5,9,20,0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border-strong); object-fit: cover; }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary-bright); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 11px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent; }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 0 24px rgba(37,99,235,0.35); }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.03); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--primary-dim); border-color: var(--primary-bright); }
+    section { padding: 80px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--primary-dim); border: 1px solid var(--border-strong); color: var(--primary-bright); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.16; margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 15.5px; }
+    .accent { color: var(--primary-bright); }
+    .hero { padding: 60px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    .hero h1 { font-size: clamp(34px, 4.8vw, 56px); font-weight: 800; line-height: 1.09; margin-bottom: 20px; }
+    .hero-lead { color: var(--muted); font-size: 16.5px; max-width: 540px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .tools-strip { border-top: 1px solid var(--border); padding-top: 18px; }
+    .tools-strip span { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--dim); margin-bottom: 8px; text-transform: uppercase; }
+    .tools-inline { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; font-size: 13.5px; color: var(--muted); }
+    .orbit-card { position: relative; background: radial-gradient(circle at center, #13254c 0%, #091124 75%); border: 1px solid var(--border-strong); border-radius: 26px; padding: 36px 24px; min-height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .orbit-ring { position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 1px dashed rgba(56,189,248,0.35); animation: spinSlow 28s linear infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .bot-core { position: relative; z-index: 2; width: 110px; height: 110px; border-radius: 28px; background: linear-gradient(145deg, #172e5e, #0b1630); border: 2px solid var(--primary-bright); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 36px rgba(56,189,248,0.35); }
+    .bot-eyes { display: flex; gap: 14px; margin-bottom: 6px; }
+    .bot-eye { width: 14px; height: 14px; border-radius: 50%; background: var(--primary-bright); }
+    .bot-mouth { width: 28px; height: 6px; border-radius: 99px; background: rgba(56,189,248,0.65); }
+    .orbit-pill { position: absolute; z-index: 3; background: rgba(8,15,33,0.94); border: 1px solid var(--border-strong); border-radius: 14px; padding: 10px 14px; font-size: 12px; font-weight: 700; }
+    .pill-tl { top: 26px; left: 18px; } .pill-tr { top: 26px; right: 18px; } .pill-bl { bottom: 52px; left: 18px; } .pill-br { bottom: 52px; right: 18px; }
+    .orbit-footer { position: absolute; bottom: 16px; font-size: 10.5px; letter-spacing: 0.14em; color: var(--primary-bright); font-weight: 700; }
+    .featured-grid, .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .project-card, .service-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .shot-wrap { aspect-ratio: 16 / 9; background: #070d1d; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .shot-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .mini-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; background: var(--primary-dim); color: var(--primary-bright); border: 1px solid var(--border); }
+    .card-body h3 { font-size: 19px; font-weight: 800; margin-bottom: 14px; }
+    .psb-block { margin-bottom: 10px; font-size: 13.5px; }
+    .psb-label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-bright); }
+    .psb-text { color: var(--muted); }
+    .card-actions { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .service-card { padding: 28px; }
+    .service-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-dim); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+    .service-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .service-card > p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .deliv-list { list-style: none; margin-bottom: 20px; }
+    .deliv-list li { font-size: 13.5px; margin-bottom: 8px; padding-left: 18px; position: relative; }
+    .deliv-list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary-bright); font-weight: 800; }
+    .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 36px; }
+    .founder-box { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong); }
+    .founder-box img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
+    .founder-badge { position: absolute; top: 14px; right: 14px; background: rgba(5,9,20,0.92); border: 1px solid var(--border-strong); padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 800; color: var(--primary-bright); }
+    .founder-caption { padding: 14px 16px; background: rgba(5,9,20,0.94); border-top: 1px solid var(--border); }
+    .about-bullets { list-style: none; margin: 18px 0 22px; }
+    .about-bullets li { font-size: 14px; margin-bottom: 10px; padding-left: 20px; position: relative; }
+    .about-bullets li::before { content: "●"; position: absolute; left: 0; color: var(--primary-bright); font-size: 11px; top: 3px; }
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 18px; text-align: center; }
+.step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-dim); border: 1px solid var(--primary-bright); color: var(--primary-bright); font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+.filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 34px; }
+.filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.portfolio-grid .project-card.hidden { display: none; }
+.marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-alt); padding: 22px 0; }
+.marquee-track { display: flex; gap: 18px; width: max-content; animation: marqueeScroll 28s linear infinite; }
+@keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.tool-chip { background: var(--card); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px 22px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+.stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; text-align: center; }
+.stat-box strong { display: block; font-size: 26px; font-weight: 800; color: var(--primary-bright); }
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+.info-pill { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+.info-pill span { display: block; font-size: 11px; font-weight: 800; color: var(--primary-bright); text-transform: uppercase; }
+.form-shell { max-width: 780px; margin: 0 auto; border-radius: 20px; overflow: hidden; }
+.form-shell iframe { width: 100%; height: 820px; border: 0; display: block; }
+footer { border-top: 1px solid var(--border); padding: 40px 0; background: var(--bg-alt); color: var(--muted); font-size: 13px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,5,14,0.86); backdrop-filter: blur(8px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.open { display: flex; }
+.modal-box { background: var(--card); border: 1px solid var(--border-strong); border-radius: 22px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px; position: relative; }
+.modal-close { position: absolute; top: 18px; right: 18px; background: var(--bg); border: 1px solid var(--border-strong); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+@media (max-width: 960px) { .hero-grid, .about-grid, .featured-grid, .services-grid, .portfolio-grid, .process-grid, .stats-grid, .contact-cards { grid-template-columns: 1fr; } .nav-links { display: none; } }
+</style>
+<<script type="application/ld+json">>
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "AI & n8n Workflows by Olushola David Omoshowon",
+  "author": {
+    "@type": "Person",
+    "name": "Olushola David Omoshowon",
+    "alternateName": <"Olushola Omoshowon", "Olushola Automation">,
+    "url": "https://olusholaautomation.com.ng"
+  },
+  "itemListElement": <
+    { "@type": "ListItem", "position": 1, "name": "Multimodal WhatsApp AI Sales & Booking Agent", "image": "https://olusholaautomation.com.ng/whatsapp-ai-agent.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+    { "@type": "ListItem", "position": 2, "name": "Two-Lock AI Bank Transfer & Receipt Verifier", "image": "https://olusholaautomation.com.ng/bank-transfer-verifier.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+    { "@type": "ListItem", "position": 3, "name": "24/7 Web AI Sales & Discovery Call Agent", "image": "https://olusholaautomation.com.ng/ai-sales-agent.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+    { "@type": "ListItem", "position": 4, "name": "Multimodal AI Receipt Auditor & Cashflow Tracker", "image": "https://olusholaautomation.com.ng/finance-ledger.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+    { "@type": "ListItem", "position": 5, "name": "Zero-Latency Client Lead Intake & AI Roadmap", "image": "https://olusholaautomation.com.ng/lead-intake.png", "url": "https://olusholaautomation.com.ng/#portfolio" },
+    { "@type": "ListItem", "position": 6, "name": "3-Stage Event Registration & Door Check-In Suite", "image": "https://olusholaautomation.com.ng/event-suite.png", "url": "https://olusholaautomation.com.ng/#portfolio" }
+  >
+}
+<</script>>
+<<style>>
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .testi-quote { color: var(--text); font-size: 14.5px; margin-bottom: 18px; line-height: 1.65; }
+  .testi-author strong { display: block; font-size: 14.5px; color: var(--primary-bright); }
+  .testi-author span { font-size: 12px; color: var(--muted); }
+  .roi-box { background: var(--card); border: 1px solid var(--border-strong); border-radius: 24px; padding: 36px; max-width: 820px; margin: 0 auto; }
+  .curr-switch { display: inline-flex; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
+  .curr-btn { background: transparent; border: 0; color: var(--muted); padding: 7px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .curr-btn.active { background: var(--primary); color: #fff; }
+  .slider-row { margin-bottom: 22px; }
+  .slider-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .slider-row input<type="range"> { width: 100%; accent-color: var(--primary-bright); cursor: pointer; }
+  .roi-results { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0; }
+  .roi-metric { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
+  .roi-metric strong { display: block; font-size: 28px; font-weight: 800; color: var(--primary-bright); }
+  .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .faq-item summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .faq-item summary::after { content: "+"; color: var(--primary-bright); font-size: 20px; font-weight: 800; }
+  .faq-item<open> summary::after { content: "−"; }
+  .faq-item p { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  @media (max-width: 900px) { .testi-grid, .roi-results { grid-template-columns: 1fr; } }
+<</style>>
+<<script type="application/ld+json">>
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Olushola Automation",
+  "url": "https://olusholaautomation.com.ng",
+  "logo": "https://olusholaautomation.com.ng/logo.png",
+  "image": "https://olusholaautomation.com.ng/founder.jpg",
+  "founder": {
+    "@type": "Person",
+    "name": "Olushola David Omoshowon",
+    "alternateName": "Olushola Omoshowon",
+    "jobTitle": "AI Workflow Automation Engineer"
+  },
+  "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+  "telephone": "+2349151039265",
+  "sameAs": <"https://www.linkedin.com/company/olushola-automation/">
+}
+<</script>>
+<style>
+  .timeline-wrap { position: relative; max-width: 1120px; margin: 24px auto 0; }
+  .timeline-line {
+    position: absolute; top: 34px; left: 10%; right: 10%; height: 2px;
+    background: rgba(56, 189, 248, 0.18); z-index: 1; overflow: hidden;
+  }
+  .timeline-pulse {
+    position: absolute; top: 0; left: -30%; width: 30%; height: 100%;
+    background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, transparent);
+    animation: flowPulse 3.6s linear infinite;
+  }
+  @keyframes flowPulse { 0% { left: -30%; } 100% { left: 100%; } }
+  .timeline-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px;
+  }
+  .t-step { text-align: center; padding: 0 6px; transition: transform 0.25s ease; }
+  .t-step:hover { transform: translateY(-6px); }
+  .t-icon-box {
+    position: relative; width: 68px; height: 68px; margin: 0 auto 20px;
+    border-radius: 50%; background: #091328; border: 1.5px solid rgba(56, 189, 248, 0.35);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    box-shadow: 0 0 24px rgba(37, 99, 235, 0.2);
+    animation: stepGlow 5s infinite;
+  }
+  .t-step:nth-child(1) .t-icon-box { animation-delay: 0s; }
+  .t-step:nth-child(2) .t-icon-box { animation-delay: 1s; }
+  .t-step:nth-child(3) .t-icon-box { animation-delay: 2s; }
+  .t-step:nth-child(4) .t-icon-box { animation-delay: 3s; }
+  .t-step:nth-child(5) .t-icon-box { animation-delay: 4s; }
+  @keyframes stepGlow {
+    0%, 100% { border-color: rgba(56, 189, 248, 0.3); box-shadow: 0 0 16px rgba(37, 99, 235, 0.15); }
+    20% { border-color: #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.55); transform: scale(1.06); }
+  }
+  .t-badge {
+    position: absolute; top: -4px; right: -4px; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--primary); color: #fff;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--bg-alt);
+  }
+  .t-step h4 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .t-step p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 900px) {
+    .timeline-line { display: none; }
+    .timeline-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+<style>
+  .skill-marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 0 26px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .skill-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    animation: smoothTools 26s linear infinite;
+  }
+  .skill-marquee.paused .skill-track,
+  .skill-marquee:hover .skill-track {
+    animation-play-state: paused;
+  }
+  @keyframes smoothTools {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .tool-tile {
+    width: 146px;
+    height: 132px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .tool-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+  }
+  .tool-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .tool-tile span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+  }
+  .pause-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pause-btn:hover {
+    color: var(--text);
+    border-color: var(--primary-bright);
+  }
+</style>
+<style>
+  .cw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .cw-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+  .cw-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+  }
+  .cw-quote-icon {
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--primary-bright);
+    opacity: 0.65;
+    margin-bottom: 14px;
+    font-family: Georgia, serif;
+  }
+  .cw-text {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.68;
+    margin-bottom: 22px;
+  }
+  .cw-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .cw-stars {
+    color: var(--primary-bright);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .cw-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .cw-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-dim);
+    border: 1px solid var(--border-strong);
+    color: var(--primary-bright);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cw-person strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .cw-person span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cw-link {
+    display: inline-block;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--primary-bright);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .cw-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .cw-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<style>
+  .orbit-pill {
+    animation: pillBob 3.8s ease-in-out infinite;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .orbit-pill:hover {
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .pill-tl { animation-delay: 0s; }
+  .pill-tr { animation-delay: 0.9s; }
+  .pill-bl { animation-delay: 1.8s; }
+  .pill-br { animation-delay: 2.7s; }
+  @keyframes pillBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .wire-flow {
+    stroke-dasharray: 6 6;
+    animation: dashFlow 1.6s linear infinite;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -24; }
+  }
+  .eye-blink {
+    transform-origin: center;
+    animation: botBlink 4.5s infinite;
+  }
+  @keyframes botBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.12); }
+  }
+  .antenna-pulse {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.7; r: 6; }
+    50% { opacity: 1; r: 9; }
+  }
+</style>
+<style>
+  .hero h1 .accent {
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #2563eb, #38bdf8);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShimmer 4.5s linear infinite;
+    display: inline-block;
+  }
+  @keyframes textShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 250% center; }
+  }
+</style>
+<style>
+  .shot-wrap {
+    position: relative;
+    cursor: zoom-in;
+  }
+  .shot-wrap::after {
+    content: "🔍";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(5, 9, 20, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--primary-bright);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .shot-wrap:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .shot-wrap:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.88);
+  }
+  .zoom-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 5, 14, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .zoom-modal.open {
+    display: flex;
+  }
+  .zoom-modal img {
+    max-width: 94vw;
+    max-height: 88vh;
+    border-radius: 16px;
+    border: 1.5px solid var(--primary-bright);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+  }
+</style>
+<style>
+  .roi-card {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 36px;
+    max-width: 820px;
+    margin: 0 auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .curr-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+  .curr-btn {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .curr-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .roi-slider-group {
+    margin-bottom: 22px;
+  }
+  .roi-slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+  .roi-slider-head span:last-child {
+    color: var(--primary-bright);
+  }
+  .roi-slider-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary-bright);
+    cursor: pointer;
+  }
+  .roi-outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 28px 0 24px;
+  }
+  .roi-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+  }
+  .roi-stat strong {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--primary-bright);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .roi-stat span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .roi-outputs { grid-template-columns: 1fr; }
+    .roi-card { padding: 24px; }
+  }
+</style>
+<style>
+  .faq-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .faq-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    transition: border-color 0.2s ease;
+  }
+  .faq-card[open] {
+    border-color: var(--border-strong);
+  }
+  .faq-card summary {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-card summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-card summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-bright);
+    line-height: 1;
+  }
+  .faq-card[open] summary::after {
+    content: "−";
+  }
+  .faq-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/whatsapp-ai-agent.png", "name": "Multimodal WhatsApp AI Sales & Booking Agent", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } },
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/bank-transfer-verifier.png", "name": "Two-Lock AI Bank Transfer & Receipt Verifier", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } },
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/ai-sales-agent.png", "name": "24/7 Web AI Sales & Discovery Call Agent", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } },
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/finance-ledger.png", "name": "Multimodal AI Receipt Auditor & Ledger", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } },
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/lead-intake.png", "name": "Zero-Latency Client Lead Intake & AI Roadmap", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } },
+    { "@type": "ImageObject", "contentUrl": "https://olusholaautomation.com.ng/event-suite.png", "name": "3-Stage Event Registration & Door Check-In", "creator": { "@type": "Person", "name": "Olushola David Omoshowon" } }
+  ]
+}
+</script>
+
+</head>
+<body>
+<header>
+<div class="container nav">
+<a href="#" class="brand">
+<img src="logo.png" alt="Olushola Automation Logo" />
+<div>
+<div class="brand-title">Olushola Automation</div>
+<div class="brand-sub">AI Agents & n8n Workflow Systems</div>
+</div>
+</a>
+<nav class="nav-links">
+<a href="#featured">Featured</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#process">Process</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#skills">Skills</a>
+</nav>
+<a href="#contact" class="btn btn-primary">Let's Work Together</a>
+</div>
+</header>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">● AI-Powered Solutions That Drive Results</div>
+<h1>AI Agents & <span class="accent">Workflow Automation</span> for Small Businesses</h1>
+<p class="hero-lead">
+I'm Olushola David Omoshowon. I build multimodal WhatsApp AI assistants, bank transfer & receipt vision auditors, and self-hosted n8n workflows that take repetitive tasks off your team's plate.
+</p>
+<div class="hero-actions">
+<a href="#contact" class="btn btn-primary">Book a Discovery Call →</a>
+<a href="#portfolio" class="btn btn-outline">View Featured Work</a>
+<a href="wa.me" target="_blank" class="btn btn-outline">Chat on WhatsApp</a>
+</div>
+<div class="tools-strip">
+<span>Tools I Work With</span>
+<div class="tools-inline">
+<div>n8n</div><div>Google Gemini</div><div>WhatsApp API</div><div>Google Workspace</div><div>Telegram</div><div>Docker & VPS</div>
+</div>
+</div>
+</div>
+<div class="orbit-card">
+  <div style="position:absolute;top:16px;font-size:10.5px;letter-spacing:0.14em;color:var(--primary-bright);font-weight:700;">● AI &bull; AUTOMATION</div>
+  <div class="orbit-ring"></div>
+
+  <!-- Animated Glowing Circuit Connectors -->
+  <svg viewBox="0 0 420 390" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;">
+    <path d="M90 65 Q145 75 170 135" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+    <path d="M90 65 Q145 75 170 135" fill="none" stroke="#38bdf8" stroke-width="1.8" class="wire-flow" />
+
+    <path d="M330 65 Q275 75 250 135" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+    <path d="M330 65 Q275 75 250 135" fill="none" stroke="#38bdf8" stroke-width="1.8" class="wire-flow" />
+
+    <path d="M90 315 Q145 305 170 245" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+    <path d="M90 315 Q145 305 170 245" fill="none" stroke="#38bdf8" stroke-width="1.8" class="wire-flow" />
+
+    <path d="M330 315 Q275 305 250 245" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+    <path d="M330 315 Q275 305 250 245" fill="none" stroke="#38bdf8" stroke-width="1.8" class="wire-flow" />
+  </svg>
+
+  <div class="orbit-pill pill-tl">🤖 AI Agents (2)</div>
+  <div class="orbit-pill pill-tr">💬 WhatsApp &amp; Voice</div>
+  <div class="orbit-pill pill-bl">🧾 Vision Auditors (2)</div>
+  <div class="orbit-pill pill-br">⚙️ Operations (2)</div>
+
+  <svg viewBox="0 0 240 260" width="215" height="232" style="position:relative;z-index:2;animation:floatY 3.8s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(37,99,235,0.42));">
+    <defs>
+      <linearGradient id="metalBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#334155" />
+        <stop offset="50%" stop-color="#1e293b" />
+        <stop offset="100%" stop-color="#0f172a" />
+      </linearGradient>
+      <linearGradient id="visorGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#020617" />
+        <stop offset="100%" stop-color="#0f172a" />
+      </linearGradient>
+      <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#2563eb" />
+      </linearGradient>
+    </defs>
+
+    <line x1="120" y1="36" x2="120" y2="16" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+    <circle cx="120" cy="13" r="7" fill="url(#cyanGlow)" class="antenna-pulse" />
+
+    <rect x="44" y="66" width="14" height="34" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <rect x="182" y="66" width="14" height="34" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+
+    <rect x="56" y="36" width="128" height="92" rx="34" fill="url(#metalBody)" stroke="#475569" stroke-width="2.5" />
+    <rect x="70" y="52" width="100" height="60" rx="22" fill="url(#visorGrad)" stroke="#38bdf8" stroke-width="1.5" />
+
+    <g class="eye-blink">
+      <rect x="86" y="70" width="18" height="24" rx="9" fill="url(#cyanGlow)" />
+      <rect x="136" y="70" width="18" height="24" rx="9" fill="url(#cyanGlow)" />
+      <circle cx="92" cy="76" r="3" fill="#ffffff" />
+      <circle cx="142" cy="76" r="3" fill="#ffffff" />
+    </g>
+
+    <rect x="104" y="128" width="32" height="12" rx="4" fill="#0f172a" />
+    <path d="M68 152 C42 158, 38 192, 56 206" fill="none" stroke="url(#metalBody)" stroke-width="18" stroke-linecap="round" />
+    <path d="M172 152 C198 158, 202 192, 184 206" fill="none" stroke="url(#metalBody)" stroke-width="18" stroke-linecap="round" />
+    <rect x="70" y="138" width="100" height="84" rx="28" fill="url(#metalBody)" stroke="#475569" stroke-width="2.5" />
+
+    <polygon points="120,158 140,170 140,192 120,204 100,192 100,170" fill="#091124" stroke="#38bdf8" stroke-width="2" />
+    <text x="120" y="186" text-anchor="middle" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">AI</text>
+
+    <ellipse cx="120" cy="232" rx="34" ry="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+    <ellipse cx="120" cy="245" rx="44" ry="5" fill="rgba(56,189,248,0.24)" />
+  </svg>
+
+  <div class="orbit-footer">CONNECT &bull; AUTOMATE &bull; DELIVER</div>
+</div>
+</div>
+</section>
+<section id="featured">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">⚡ Featured Builds</div>
+<h2>Real automation. <span class="accent">Built for impact.</span></h2>
+<p>Live n8n and AI workflows deployed on self-hosted cloud servers.</p>
+</div>
+<div class="featured-grid">
+<article class="project-card">
+<div class="shot-wrap"><img src="whatsapp-ai-agent.png" alt="Multimodal WhatsApp AI Sales and Booking Agent n8n workflow by Olushola David Omoshowon" title="Multimodal WhatsApp AI Sales & Booking Agent — Olushola Automation" /></div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">n8n</span><span class="mini-tag">WhatsApp AI</span><span class="mini-tag">Voice & Vision</span></div>
+<h3>Multimodal WhatsApp Sales Agent</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Voice notes and screenshots on WhatsApp slow down manual replies and cost leads.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Transcribes voice notes, reads images via Gemini, checks calendar slots, and books calls.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Replies in under 5 seconds across text, audio, and photos 24/7.</span></div>
+<div class="card-actions">
+<button class="btn btn-primary" onclick="openModal('whatsapp')">View Case Study →</button>
+<a href="https://wa.me/2349151039265" target="_blank" class="btn btn-outline">Test on WhatsApp</a>
+</div>
+</div>
+</article>
+<article class="project-card">
+<div class="shot-wrap"><img src="finance-ledger.png" alt="AI Receipt Auditor" /></div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">n8n</span><span class="mini-tag">Gemini Vision</span><span class="mini-tag">Finance</span></div>
+<h3>AI Receipt Auditor & Ledger</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Receipt photos pile up in chats, causing slow typing and duplicate claims.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Extracts vendor and amount via Vision AI, blocks duplicates, and archives to Drive.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Logs and verifies expense receipts in 4 seconds instead of 15 minutes.</span></div>
+<div class="card-actions">
+<button class="btn btn-primary" onclick="openModal('receipt')">View Case Study →</button>
+<a href="#contact" class="btn btn-outline">Request Similar Build</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="services" style="background: var(--bg-alt);">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">🛠️ Services</div>
+<h2>Less manual work. <span class="accent">Faster growth.</span></h2>
+<p>Pick the workflow area you want automated before we map your build.</p>
+</div>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">💬</div>
+<h3>WhatsApp & Web AI Agents</h3>
+<p>24/7 assistants trained on your catalog and calendar to qualify leads and book meetings.</p>
+<ul class="deliv-list">
+<li>Voice note transcription & screenshot reading</li>
+<li>Live Google Calendar check & Google Meet booking</li>
+<li>Instant human handoff alerts to Telegram</li>
+</ul>
+<a href="#contact" class="btn btn-outline">Discuss this service →</a>
+</div>
+<div class="service-card">
+<div class="service-icon">⚙️</div>
+<h3>Custom n8n Workflows</h3>
+<p>Self-hosted automation pipelines your team owns completely with zero per-task fees.</p>
+<ul class="deliv-list">
+<li>Private VPS deployment with automated daily backups</li>
+<li>Instant lead capture, AI roadmaps, and SMTP emails</li>
+<li>Built-in error guardrails and retry logic</li>
+</ul>
+<a href="#contact" class="btn btn-outline">Discuss this service →</a>
+</div>
+<div class="service-card">
+<div class="service-icon">🧾</div>
+<h3>Payment & Receipt Verification</h3>
+<p>Automated OCR auditing, duplicate blockers, and bank credit alert cross-checks.</p>
+<ul class="deliv-list">
+<li>Bank transfer & POS receipt data extraction</li>
+<li>Session ID duplicate guardrails & SMS/Email matching</li>
+<li>Clean Google Sheets ledgers & Drive filing</li>
+</ul>
+<a href="#contact" class="btn btn-outline">Discuss this service →</a>
+</div>
+<div class="service-card">
+<div class="service-icon">🔗</div>
+<h3>CRM, Event & API Sync</h3>
+<p>Connect registrations, reminders, and customer updates across your business tools.</p>
+<ul class="deliv-list">
+<li>1-click registration approvals & gate check-in</li>
+<li>Automated countdown & meeting reminders</li>
+<li>Custom webhooks & Google Workspace sync</li>
+</ul>
+<a href="#contact" class="btn btn-outline">Discuss this service →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:0.82fr 1.18fr;gap:48px;align-items:center;">
+      <div style="position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border-strong);background:#081022;box-shadow:0 24px 50px rgba(0,0,0,0.45);">
+        <img src="founder.jpg" alt="Olushola David Omoshowon" style="width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top center;display:block;" />
+        <div style="position:absolute;top:16px;right:16px;background:rgba(5,9,20,0.92);border:1px solid var(--border-strong);padding:10px 14px;border-radius:14px;line-height:1.2;">
+          <strong style="display:block;font-size:16px;color:var(--primary-bright);">6+</strong>
+          <span style="font-size:11px;color:var(--muted);">workflows built</span>
+        </div>
+        <div style="position:absolute;bottom:14px;left:14px;right:14px;background:rgba(5,9,20,0.88);backdrop-filter:blur(10px);border:1px solid var(--border-strong);border-radius:14px;padding:12px 16px;">
+          <strong style="display:block;font-size:15px;color:var(--text);">Olushola David Omoshowon</strong>
+          <span style="font-size:12px;color:var(--muted);">AI Workflow Automation Engineer • Lagos, Nigeria</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">👤 About Me</div>
+        <h2 style="font-size:clamp(28px,3.8vw,44px);font-weight:800;line-height:1.12;margin-bottom:16px;">I turn repetitive busywork into <span class="accent">systems that run themselves</span></h2>
+        <p style="color:var(--muted);font-size:15.5px;margin-bottom:20px;">
+          I'm Olushola — an AI Workflow Automation Engineer who builds resilient, self-hosted n8n pipelines and multimodal AI agents. Instead of fragile no-code patches, I engineer fault-tolerant systems with proper validation, error handling, and full client ownership.
+        </p>
+        <ul class="about-bullets">
+          <li>Architects end-to-end multimodal agents handling WhatsApp voice notes, images, and live calendar bookings</li>
+          <li>Deploys private, self-hosted VPS infrastructure (Docker, Caddy SSL, n8n, Evolution API) with daily backups</li>
+          <li>Builds, tests, and documents every workflow from scratch with clear handoff training</li>
+          <li>Comfortable across n8n, Google Gemini, WhatsApp APIs, Google Workspace, and custom REST webhooks</li>
+        </ul>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">AI Agent Design</span>
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">n8n Workflows</span>
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">WhatsApp &amp; Voice AI</span>
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">Gemini Vision OCR</span>
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">Google Workspace</span>
+          <span style="background:var(--card);border:1px solid var(--border-strong);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;">Docker &amp; VPS Hosting</span>
+        </div>
+
+        <a href="#contact" class="btn btn-primary">Let's Build Something &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">🧭 How It Works</div>
+      <h2>My <span class="accent">5-Step Process</span></h2>
+      <p>A clear, predictable engineering path from initial audit to live production launch.</p>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-line"><div class="timeline-pulse"></div></div>
+      <div class="timeline-grid">
+        <div class="t-step">
+          <div class="t-icon-box">🔍<span class="t-badge">1</span></div>
+          <h4>Discovery Call</h4>
+          <p>I map your current workflow bottlenecks and identify the highest-impact automation opportunities in your business.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon-box">📐<span class="t-badge">2</span></div>
+          <h4>Strategy Design</h4>
+          <p>I architect your custom automation blueprint — no templates, no cookie-cutter solutions. Built around how your business actually works.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon-box">⚡<span class="t-badge">3</span></div>
+          <h4>Build &amp; Test</h4>
+          <p>I build and rigorously test every workflow before it touches your real business. You see it working before we launch it.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon-box">🚀<span class="t-badge">4</span></div>
+          <h4>Launch &amp; Train</h4>
+          <p>I deploy your system live and walk your team through operating it. I personally ensure a smooth handoff.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="t-icon-box">🛡️<span class="t-badge">5</span></div>
+          <h4>Ongoing Support</h4>
+          <p>I monitor, optimize, and evolve your automations as your business grows. Your systems get smarter over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="portfolio">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">📂 Portfolio</div>
+<h2>Systems I've <span class="accent">actually built</span></h2>
+<p>Filter by category or click View Case Study on any build.</p>
+</div>
+<div class="filter-bar">
+<button class="filter-btn active" data-filter="all">All (6)</button>
+<button class="filter-btn" data-filter="agents">AI Agents (2)</button>
+<button class="filter-btn" data-filter="finance">Finance & Vision (2)</button>
+<button class="filter-btn" data-filter="ops">Operations (2)</button>
+</div>
+<div class="portfolio-grid">
+<article class="project-card" data-category="agents">
+<div class="shot-wrap"><img src="whatsapp-ai-agent.png" alt="WhatsApp AI" /></div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">n8n</span><span class="mini-tag">WhatsApp</span></div>
+<h3>WhatsApp Sales & Booking AI</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Voice notes and photos delay manual replies.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Reads audio/images, checks calendar, and books calls.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Sub-5-second 24/7 WhatsApp conversion.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('whatsapp')">View Case Study →</button></div>
+</div>
+</article>
+<article class="project-card" data-category="finance">
+<div class="shot-wrap"><img src="bank-transfer-verifier.png" onerror="this.src='finance-ledger.png'" alt="Two-Lock AI Bank Transfer and Receipt Settlement Verifier n8n workflow by Olushola David Omoshowon" title="Two-Lock AI Bank Transfer Verifier — Olushola Automation" />
+</div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">n8n</span><span class="mini-tag">Bank Alerts</span></div>
+<h3>Two-Lock Bank Transfer Verifier</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Fake and reused transfer receipts cause losses.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Blocks duplicate Session IDs and matches real SMS/Email credits.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Approves orders only after bank settlement.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('transfer')">View Case Study →</button></div>
+</div>
+</article>
+<article class="project-card" data-category="agents">
+<div class="shot-wrap"><img src="ai-sales-agent.png" alt="24/7 Web AI Sales and Google Calendar Booking Agent n8n workflow by Olushola David Omoshowon" title="24/7 Web AI Sales & Booking Bot — Olushola Automation" />
+</div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">n8n</span><span class="mini-tag">Calendar</span></div>
+<h3>24/7 Web Sales & Booking Bot</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Visitors bounce waiting for scheduling emails.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Embedded AI widget books Google Meet slots live.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Hands-free discovery call booking 24/7.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('webagent')">View Case Study →</button></div>
+</div>
+</article>
+<article class="project-card" data-category="finance">
+<div class="shot-wrap"><img src="finance-ledger.png" alt="Multimodal AI Receipt Auditor and Cashflow Tracker n8n workflow by Olushola David Omoshowon" title="AI Receipt Auditor & Cashflow Tracker — Olushola Automation" />
+</div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">Vision AI</span><span class="mini-tag">Sheets</span></div>
+<h3>AI Receipt Auditor & Cashflow</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Manual expense typing wastes hours weekly.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Telegram photo OCR, duplicate block, and Drive filing.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">4-second audit-ready expense logging.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('receipt')">View Case Study →</button></div>
+</div>
+</article>
+<article class="project-card" data-category="ops">
+<div class="shot-wrap"><img src="lead-intake.png" alt="Lead Intake" /></div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">SMTP</span><span class="mini-tag">CRM</span></div>
+<h3>Zero-Latency Lead & Roadmap Engine</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Slow form replies cool down warm prospects.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">Emails custom AI roadmap and sends 1-tap WhatsApp alert.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">Tailored response delivered in under 10 seconds.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('lead')">View Case Study →</button></div>
+</div>
+</article>
+<article class="project-card" data-category="ops">
+<div class="shot-wrap"><img src="event-suite.png" alt="3-Stage Event Registration and Mobile Gate Check-In n8n workflow by Olushola David Omoshowon" title="3-Stage Event & Gate Check-In Suite — Olushola Automation" />
+</div>
+<div class="card-body">
+<div class="tag-row"><span class="mini-tag">Events</span><span class="mini-tag">Check-In</span></div>
+<h3>3-Stage Event & Gate Check-In Suite</h3>
+<div class="psb-block"><span class="psb-label">Pain</span><span class="psb-text">Manual approvals and paper lists slow down entry.</span></div>
+<div class="psb-block"><span class="psb-label">Solution</span><span class="psb-text">1-click Gmail approvals, reminders, and mobile gate check-in.</span></div>
+<div class="psb-block"><span class="psb-label">Benefit</span><span class="psb-text">2-second duplicate-proof door verification.</span></div>
+<div class="card-actions"><button class="btn btn-outline" onclick="openModal('event')">View Case Study →</button></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="skills" style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 24px;">
+      <div class="eyebrow">🧰 Skill Stack</div>
+      <h2>Tools I build <span class="accent">with daily</span></h2>
+      <p>The platforms and apps behind every workflow, agent, and system I've shipped.</p>
+    </div>
+  </div>
+
+  <div class="skill-marquee" id="skillMarquee">
+    <div class="skill-track">
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(239,68,68,0.16);color:#f87171;">n8n</div><span>n8n</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(168,85,247,0.16);color:#c084fc;">✦</div><span>Gemini</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(34,197,94,0.16);color:#4ade80;">WA</div><span>WhatsApp API</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(16,185,129,0.16);color:#34d399;">⊞</div><span>Google Sheets</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(56,189,248,0.16);color:#38bdf8;">✈</div><span>Telegram Bot API</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(244,63,94,0.16);color:#fb7185;">M</div><span>Gmail &amp; SMTP</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(59,130,246,0.16);color:#60a5fa;">G</div><span>Google Workspace</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(245,158,11,0.16);color:#fbbf24;">31</div><span>Google Calendar</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(14,165,233,0.16);color:#38bdf8;">🐳</div><span>Docker &amp; VPS</span></div>
+
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(239,68,68,0.16);color:#f87171;">n8n</div><span>n8n</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(168,85,247,0.16);color:#c084fc;">✦</div><span>Gemini</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(34,197,94,0.16);color:#4ade80;">WA</div><span>WhatsApp API</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(16,185,129,0.16);color:#34d399;">⊞</div><span>Google Sheets</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(56,189,248,0.16);color:#38bdf8;">✈</div><span>Telegram Bot API</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(244,63,94,0.16);color:#fb7185;">M</div><span>Gmail &amp; SMTP</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(59,130,246,0.16);color:#60a5fa;">G</div><span>Google Workspace</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(245,158,11,0.16);color:#fbbf24;">31</div><span>Google Calendar</span></div>
+      <div class="tool-tile"><div class="tool-badge" style="background:rgba(14,165,233,0.16);color:#38bdf8;">🐳</div><span>Docker &amp; VPS</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:6px;">
+    <button type="button" class="pause-btn" id="pauseMarqueeBtn" onclick="toggleMarquee()">⏸ Pause scrolling</button>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box"><strong>&lt; 5 sec</strong><span>AI Agent Response Time</span></div>
+      <div class="stat-box"><strong>15+ hrs</strong><span>Weekly Admin Saved</span></div>
+      <div class="stat-box"><strong>100%</strong><span>Client-Owned Stack</span></div>
+      <div class="stat-box"><strong>3–5 Days</strong><span>Typical Build Turnaround</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleMarquee() {
+    var m = document.getElementById('skillMarquee');
+    var btn = document.getElementById('pauseMarqueeBtn');
+    var isPaused = m.classList.toggle('paused');
+    btn.textContent = isPaused ? '▶ Resume scrolling' : '⏸ Pause scrolling';
+  }
+</script>
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">💬 Client Words</div>
+      <h2>Trusted by teams who <span class="accent">hate busywork</span> too</h2>
+    </div>
+
+    <div class="cw-grid">
+      <div class="cw-card">
+        <div>
+          <div class="cw-quote-icon">”</div>
+          <p class="cw-text">"Olushola connected our WhatsApp line to our calendar so leads can send voice notes or messages, check availability, and book discovery calls automatically. Instant Telegram alerts keep our team informed while we focus on clients."</p>
+        </div>
+        <div class="cw-footer">
+          <div class="cw-stars">★★★★★</div>
+          <div class="cw-person">
+            <div class="cw-avatar">A</div>
+            <div>
+              <strong>Adebayo K.</strong>
+              <span>Appointment-based services • Lagos</span>
+            </div>
+          </div>
+          <button type="button" class="cw-link" onclick="openModal('whatsapp')">Multimodal WhatsApp Sales &amp; Booking AI →</button>
+        </div>
+      </div>
+
+      <div class="cw-card">
+        <div>
+          <div class="cw-quote-icon">”</div>
+          <p class="cw-text">"Olushola brought our bank transfer verification and receipt auditing into one automated flow. Having every transfer receipt checked against real bank credit alerts and logged to Sheets saves hours and stops fake alerts."</p>
+        </div>
+        <div class="cw-footer">
+          <div class="cw-stars">★★★★★</div>
+          <div class="cw-person">
+            <div class="cw-avatar">C</div>
+            <div>
+              <strong>Chioma N.</strong>
+              <span>Retail &amp; logistics operations</span>
+            </div>
+          </div>
+          <button type="button" class="cw-link" onclick="openModal('transfer')">Two-Lock Bank Transfer Verifier →</button>
+        </div>
+      </div>
+
+      <div class="cw-card">
+        <div>
+          <div class="cw-quote-icon">”</div>
+          <p class="cw-text">"Olushola built an AI assistant for our website and lead intake that answers questions using our business details and emails a tailored roadmap in seconds. He also walked us through how the workflow runs so we manage it confidently."</p>
+        </div>
+        <div class="cw-footer">
+          <div class="cw-stars">★★★★★</div>
+          <div class="cw-person">
+            <div class="cw-avatar">T</div>
+            <div>
+              <strong>Tunde M.</strong>
+              <span>B2B consulting &amp; events</span>
+            </div>
+          </div>
+          <button type="button" class="cw-link" onclick="openModal('webagent')">24/7 Web Sales &amp; Booking Bot →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="roi" style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📊 ROI &amp; Time-Savings Calculator</div>
+      <h2>How much is manual work <span class="accent">costing your team?</span></h2>
+      <p>Adjust the sliders to see how many hours and Naira or Dollars you reclaim every year with automation.</p>
+    </div>
+
+    <div class="roi-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="curr-toggle">
+          <button type="button" class="curr-btn active" onclick="switchCurrency('NGN', this)">₦ NGN (Naira)</button>
+          <button type="button" class="curr-btn" onclick="switchCurrency('USD', this)">$ USD (Dollar)</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted);">Based on 52 working weeks / year</span>
+      </div>
+
+      <div class="roi-slider-group">
+        <div class="roi-slider-head">
+          <span>Repetitive manual tasks per week</span>
+          <span id="roiHrsVal">15 hrs / week</span>
+        </div>
+        <input type="range" id="roiHrsInput" min="2" max="60" value="15" oninput="updateROI()" />
+      </div>
+
+      <div class="roi-slider-group">
+        <div class="roi-slider-head">
+          <span>Average hourly cost of staff / founder time</span>
+          <span id="roiRateVal">₦3,000 / hour</span>
+        </div>
+        <input type="range" id="roiRateInput" min="1000" max="25000" step="500" value="3000" oninput="updateROI()" />
+      </div>
+
+      <div class="roi-outputs">
+        <div class="roi-stat">
+          <strong id="roiAnnualHrs">780 hrs/yr</strong>
+          <span>Annual Hours Reclaimed</span>
+        </div>
+        <div class="roi-stat">
+          <strong id="roiAnnualCash">₦2,340,000/yr</strong>
+          <span>Estimated Annual Savings</span>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn btn-primary" style="width:100%;">Reclaim These Hours — Book Free 15-Min Audit &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  var activeCurrency = 'NGN';
+  function switchCurrency(curr, btn) {
+    document.querySelectorAll('.curr-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCurrency = curr;
+    var rateSlider = document.getElementById('roiRateInput');
+    if (curr === 'USD') {
+      rateSlider.min = 10;
+      rateSlider.max = 150;
+      rateSlider.step = 5;
+      rateSlider.value = 25;
+    } else {
+      rateSlider.min = 1000;
+      rateSlider.max = 25000;
+      rateSlider.step = 500;
+      rateSlider.value = 3000;
+    }
+    updateROI();
+  }
+
+  function updateROI() {
+    var hrs = Number(document.getElementById('roiHrsInput').value);
+    var rate = Number(document.getElementById('roiRateInput').value);
+    var sym = activeCurrency === 'USD' ? '$' : '₦';
+    document.getElementById('roiHrsVal').textContent = hrs + ' hrs / week';
+    document.getElementById('roiRateVal').textContent = sym + rate.toLocaleString() + ' / hour';
+    document.getElementById('roiAnnualHrs').textContent = (hrs * 52).toLocaleString() + ' hrs/yr';
+    document.getElementById('roiAnnualCash').textContent = sym + (hrs * rate * 52).toLocaleString() + '/yr';
+  }
+</script>
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">❓ Common Questions</div>
+      <h2>Frequently Asked <span class="accent">Questions</span></h2>
+      <p>Everything you need to know about working together, timelines, and system ownership.</p>
+    </div>
+
+    <div class="faq-wrap">
+      <details class="faq-card" open>
+        <summary>Do I have to pay expensive monthly SaaS subscriptions?</summary>
+        <p>No. We specialize in self-hosted n8n and tools you already own (Google Workspace, WhatsApp, Telegram, Brevo), keeping ongoing software overhead near zero with zero per-task markup.</p>
+      </details>
+
+      <details class="faq-card">
+        <summary>How fast can a custom workflow go live?</summary>
+        <p>Single workflow builds typically deploy within 3 to 5 business days. Multi-workflow operational suites (such as WhatsApp AI agents + CRM + payment verification) take 1 to 2 weeks.</p>
+      </details>
+
+      <details class="faq-card">
+        <summary>Who owns the workflows, AI prompts, and business data?</summary>
+        <p>You retain 100% ownership of all workflows, API credentials, spreadsheets, and customer data. Every system is documented and handed over cleanly to your team.</p>
+      </details>
+
+      <details class="faq-card">
+        <summary>What happens if an API or third-party service changes later?</summary>
+        <p>Every production workflow includes automated error alerts, retry guardrails, and daily backups, plus optional monthly maintenance plans so your systems stay healthy 24/7.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">🚀 Let's Talk</div>
+      <h2>Got a process that <span class="accent">needs automating?</span></h2>
+      <p>Submit your brief below or message me on WhatsApp for a free 15-minute workflow audit.</p>
+    </div>
+    <div class="contact-cards">
+      <div class="info-pill"><span>Email</span><strong><a href="mailto:updates@olusholaautomation.com.ng">updates@olusholaautomation.com.ng</a></strong></div>
+      <div class="info-pill"><span>WhatsApp Business</span><strong><a href="https://wa.me/2349151039265" target="_blank">+234 915 103 9265</a></strong></div>
+      <div class="info-pill"><span>Location & Availability</span><strong>Lagos, Nigeria • Remote Worldwide</strong></div>
+    </div>
+    <div class="form-shell">
+      <iframe src="https://app.olusholaautomation.com.ng/form/c6933a5d-151d-4a6b-9e3b-aabc76c42fd1" title="Audit Form" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong style="color:var(--text);">Olushola Automation</strong><br />Helping businesses save time and scale with AI automation.</div>
+    <div style="display:flex;gap:18px;">
+      <a href="#featured">Featured</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a>
+      <a href="https://www.linkedin.com/company/olushola-automation/" target="_blank">LinkedIn</a>
+      <a href="https://wa.me/2349151039265" target="_blank">WhatsApp</a>
+    </div>
+    <div>&copy; 2026 Olushola Automation. All rights reserved.</div>
+  </div>
+</footer>
+
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+  createChat({
+    webhookUrl: 'https://app.olusholaautomation.com.ng/webhook/dbf15bf1-2361-443a-a5dc-5c3dafaaa668/chat',
+    initialMessages: [
+      'Hi there! 👋 I’m Olushola’s 24/7 AI Automation Assistant.',
+      'Ask me about our WhatsApp AI agents, custom n8n builds, or book a free 15-minute audit call!'
+    ],
+    i18n: {
+      en: {
+        title: 'Olushola Automation AI',
+        subtitle: 'Instant answers & 15-min audit booking',
+        inputPlaceholder: 'Ask about automating your business...'
+      }
+    }
+  });
+</script>
+<div class="zoom-modal" id="imgZoomModal" onclick="this.classList.remove('open')">
+  <img id="zoomedWorkflowImg" src="" alt="Full Resolution Workflow" />
+</div>
+
+<script>
+  document.querySelectorAll('.shot-wrap').forEach(function(box) {
+    box.addEventListener('click', function() {
+      var img = box.querySelector('img');
+      if (!img) return;
+      document.getElementById('zoomedWorkflowImg').src = img.src;
+      document.getElementById('imgZoomModal').classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
