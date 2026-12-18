@@ -1,2 +1,7 @@
-# olushola-automation-workflows
-Production AI Agents &amp; n8n Workflow Automation Systems by Olushola David Omoshowon (Olushola Automation — https://olusholaautomation.com.ng)
+# AI Agents & n8n Workflows — Olushola David Omoshowon
+Live Portfolio: [olusholaautomation.com.ng](https://olusholaautomation.com.ng)
+
+### Featured Systems
+![WhatsApp AI Sales Agent](whatsapp-ai-agent.png)
+![Two-Lock Bank Transfer Verifier](bank-transfer-verifier.png)
+![AI Receipt Auditor](finance-ledger.png)
