@@ -1,0 +1,720 @@
+{
+  "name": "Agency finance ledger",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": false
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -832,
+        -848
+      ],
+      "id": "8dad7f2c-2f30-48c8-bc31-55c05846e4eb",
+      "name": "Telegram Trigger",
+      "webhookId": "755748b9-59ef-4bb2-98e5-c439409661a7",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.photo ? $json.message.photo.last().file_id : $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -592,
+        -848
+      ],
+      "id": "134208a5-04e1-4cd3-8d54-7b245600af6c",
+      "name": "Get a file",
+      "webhookId": "698615e5-166b-4345-a6fa-e2a49617db07",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash"
+        },
+        "text": "=You are an expert financial auditor and OCR extraction engine. Inspect this receipt, bank transfer screenshot, or invoice and extract the exact details into valid JSON ONLY (no markdown, no backticks, no extra commentary).\n\nReturn this exact JSON schema:\n{\n  \"vendor\": \"Merchant, bank recipient, or platform name (e.g., DigitalOcean, MTN, TotalEnergies, Brevo)\",\n  \"date\": \"YYYY-MM-DD format (if year is missing, assume 2026)\",\n  \"category\": \"Choose ONE: Software & Hosting | Internet & Telecom | Transport & Fuel | Equipment & Office | Client Income | Utilities | Other\",\n  \"type\": \"Expense or Income\",\n  \"amount\": 0.00,\n  \"currency\": \"NGN or USD (3-letter code)\",\n  \"payment_method\": \"Bank Transfer, Virtual Card, Cash, or USSD\",\n  \"confidence\": \"High or Low\"\n}\n",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -384,
+        -848
+      ],
+      "id": "94538065-29e8-4c0f-8234-24bbe0455106",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14",
+          "mode": "list",
+          "cachedResultName": "Olushola Agency Finance Ledger",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        -848
+      ],
+      "id": "cf663918-bb69-4613-a8a9-80bfbf628ded",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Grab Gemini's output text and strip any markdown code fences\nconst geminiItem = $('Analyze an image').first().json;\nconst rawGemini = geminiItem.content?.parts?.[0]?.text || geminiItem.text || geminiItem.output || '{}';\nconst cleanJsonStr = rawGemini.replace(/```json|```/gi, '').trim();\nconst parsed = JSON.parse(cleanJsonStr);\n\n// 2. Fetch existing ledger rows from Google Sheets\nconst existingRows = $('Get row(s) in sheet').all().map(i => i.json).filter(r => r['Receipt ID']);\n\n// 3. Check for duplicate receipt (same Vendor + Amount + Date)\nconst isDuplicate = existingRows.some(row =>\n  String(row['Vendor']).toLowerCase().trim() === String(parsed.vendor).toLowerCase().trim() &&\n  Number(row['Amount']) === Number(parsed.amount) &&\n  String(row['Date']).trim() === String(parsed.date).trim()\n);\n\n// 4. Flag high-value expenses (> 50,000 NGN or > 50 USD)\nconst isHighValue = parsed.type === 'Expense' && (\n  (parsed.currency === 'NGN' && Number(parsed.amount) > 50000) ||\n  (parsed.currency === 'USD' && Number(parsed.amount) > 50)\n);\n\n// 5. Calculate updated monthly spend in the same currency\nconst currentMonth = String(parsed.date).slice(0, 7); // YYYY-MM\nconst previousMonthlySpend = existingRows\n  .filter(r => String(r['Date']).startsWith(currentMonth) && r['Type'] === 'Expense' && r['Currency'] === parsed.currency)\n  .reduce((sum, r) => sum + (Number(r['Amount']) || 0), 0);\n\nconst newMonthlyTotal = parsed.type === 'Expense'\n  ? previousMonthlySpend + Number(parsed.amount)\n  : previousMonthlySpend;\n\nlet auditRoute = 'VERIFIED';\nif (isDuplicate) auditRoute = 'DUPLICATE';\nelse if (isHighValue) auditRoute = 'HIGH_VALUE_REVIEW';\n\nconst receiptId = 'RCP-' + Math.floor(1000 + Math.random() * 9000);\nconst safeVendor = String(parsed.vendor || 'Receipt').replace(/[^a-zA-Z0-9]/g, '_');\nconst cleanFileName = `${parsed.date}_${safeVendor}_${parsed.amount}${parsed.currency}`;\n\nreturn [{\n  json: {\n    ...parsed,\n    receiptId,\n    cleanFileName,\n    auditRoute,\n    newMonthlyTotal\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        -848
+      ],
+      "id": "5d36c511-f622-4241-a711-148732b3efb0",
+      "name": "Audit and duplicate engine"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.auditRoute }}",
+                    "rightValue": "VERIFIED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "99ff0a48-1e16-4493-a016-3906c56dfc99"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Verified"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b372ecda-6824-4879-bd1b-4ce75608049e",
+                    "leftValue": "={{ $json.auditRoute }}",
+                    "rightValue": "DUPLICATE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Duplicate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5c873ec3-a9bb-48aa-91c8-79f0b85827dc",
+                    "leftValue": "={{ $json.auditRoute }}",
+                    "rightValue": "HIGH_VALUE_REVIEW",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Value"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        320,
+        -864
+      ],
+      "id": "229daa79-7c88-4e39-b906-c2e9f220c96d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.cleanFileName }}\n",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1hnt8iPsdd5nPWi52CVs4dKB79oy68C9i",
+          "mode": "list",
+          "cachedResultName": "AGENCY RECEIPT ARCHIVE",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1hnt8iPsdd5nPWi52CVs4dKB79oy68C9i"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        704,
+        -1120
+      ],
+      "id": "adc44ddc-176c-4d40-8ebc-acb77c8f7084",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "J7IFRcpNSoGP8tgH",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        -1120
+      ],
+      "id": "d212227f-b117-4f6a-ae04-a7ac6ab89a71",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14",
+          "mode": "list",
+          "cachedResultName": "Olushola Agency Finance Ledger",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lTK4PgyWiGaPkSy0jPpE3TUzr63vZ4a7kA7P6rYcg14/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $('Audit and duplicate engine').item.json.date }}",
+            "Vendor": "={{ $('Audit and duplicate engine').item.json.vendor }}",
+            "Category": "={{ $('Audit and duplicate engine').item.json.category }}",
+            "Type": "={{ $('Audit and duplicate engine').item.json.type }}",
+            "Amount": "={{ $('Audit and duplicate engine').item.json.amount }}",
+            "Currency": "={{ $('Audit and duplicate engine').item.json.currency }}",
+            "Payment Method ": "={{ $('Audit and duplicate engine').item.json.payment_method }}",
+            "Receipt ID": "={{ $('Audit and duplicate engine').item.json.receiptId }}",
+            "Audit Status": "Verified",
+            "Drive Link": "={{ $('Upload file').item.json.webViewLink }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receipt ID",
+              "displayName": "Receipt ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Currency",
+              "displayName": "Currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Payment Method ",
+              "displayName": "Payment Method ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Audit Status",
+              "displayName": "Audit Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Drive Link",
+              "displayName": "Drive Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        944,
+        -1120
+      ],
+      "id": "449118f2-cd2f-4934-ac1f-2ce80e37c071",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=<b>✅ RECEIPT AUDITED &amp; LOGGED</b>\n━━━━━━━━━━━━━━━━━━\n<b>🧾 Receipt ID:</b> <code>{{ $('Audit and duplicate engine').item.json.receiptId }}</code>\n<b>🏢 Vendor:</b> {{ $('Audit and duplicate engine').item.json.vendor }}\n<b>📅 Date:</b> {{ $('Audit and duplicate engine').item.json.date }}\n<b>📂 Category:</b> {{ $('Audit and duplicate engine').item.json.category }}\n<b>💰 Amount:</b> <b>{{ $('Audit and duplicate engine').item.json.currency }} {{ $('Audit and duplicate engine').item.json.amount }}</b> ({{ $('Audit and duplicate engine').item.json.type }})\n<b>💳 Method:</b> {{ $('Audit and duplicate engine').item.json.payment_method }}\n━━━━━━━━━━━━━━━━━━\n<b>📊 Monthly Spend ({{ $('Audit and duplicate engine').item.json.currency }}):</b> <code>{{ $('Audit and duplicate engine').item.json.newMonthlyTotal }}</code>\n📎 <a href=\"{{ $('Upload file').item.json.webViewLink }}\">View Archived Receipt in Google Drive</a>\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        -1120
+      ],
+      "id": "2b68133a-ffbc-4665-816c-5b6794bfb6a0",
+      "name": "Send a text message",
+      "webhookId": "b9fd3e69-774e-4280-aaff-497dea5d6a02",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=⚠️ DUPLICATE RECEIPT BLOCKED!  A transaction for {{ $json.vendor }} ({{ $json.currency }} {{ $json.amount }}) on {{ $json.date }} is already logged in your Finance Ledger. Nothing was added.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        704,
+        -848
+      ],
+      "id": "2b29696c-58c8-4f9e-b834-bddc08a65827",
+      "name": "Send a text message1",
+      "webhookId": "dc2f34af-6869-47a8-932c-de0218a8f0b9",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "message": "=<b>🚨 HIGH-VALUE EXPENSE ALERT</b>\n━━━━━━━━━━━━━━━━━━\n<b>🧾 Receipt ID:</b> <code>{{ $('Audit and duplicate engine').item.json.receiptId }}</code>\n<b>🏢 Vendor:</b> {{ $('Audit and duplicate engine').item.json.vendor }}\n<b>💰 Amount:</b> <b>{{ $('Audit and duplicate engine').item.json.currency }} {{ $('Audit and duplicate engine').item.json.amount }}</b>\n<b>📂 Category:</b> {{ $('Audit and duplicate engine').item.json.category }}\n<b>📅 Date:</b> {{ $('Audit and duplicate engine').item.json.date }}\n<b>💳 Method:</b> {{ $('Audit and duplicate engine').item.json.payment_method }}\n━━━━━━━━━━━━━━━━━━\n<i>Do you approve logging this expense to your Finance Ledger?</i>\n",
+        "approvalOptions": {
+          "values": {}
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        -608
+      ],
+      "id": "e382fc10-1628-4222-93ce-5e1d41182bf5",
+      "name": "Send message and wait for response",
+      "webhookId": "97ed193c-279d-418a-9181-7b823c2a2677",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4a06a51d-7bb7-4ba1-87b7-dd9d33f357cf",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        -608
+      ],
+      "id": "69787bfa-65f5-43f8-b551-50e7351dcf1f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "❌ High-value expense rejected and not logged.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        -592
+      ],
+      "id": "80c62609-eb3b-4a62-98d8-370bc05b6273",
+      "name": "Send a text message2",
+      "webhookId": "23ec4c97-e72e-4cf8-b135-b95d954c7b10",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Audit and duplicate engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit and duplicate engine": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b1af3fdc-5732-4f64-a2d9-062660354d6c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "DuozL0Ky9JnF0hi7",
+  "tags": []
+}
