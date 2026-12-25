@@ -1,0 +1,357 @@
+{
+  "name": "RCCG YAYA HOLIDAY GREETER",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const lagosDate = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Africa/Lagos',\n  month: '2-digit',\n  day: '2-digit'\n}).format(new Date());\n\nconst holidays = {\n  '12-25': {\n    holiday: 'Christmas Day',\n    subject: '🎄 Merry Christmas from RCCG Chapel of Solution (YAYA)!',\n    headline: 'Merry Christmas, {{name}}!',\n    imageUrl: 'https://plain-rice-5a97.sholadavid67.workers.dev/Christmas.jpg',\n    caption: '🎄 *Merry Christmas, {{name}}!* 🎄\\n\\nWishing you and your family joy, peace, and abundant grace as we celebrate the birth of Christ.\\n\\nWarm greetings from *RCCG Chapel of Solution (YAYA • LP8, Region 2 Zonal HQ)*! 🙏✨',\n    emailBody: 'Wishing you and your family joy, peace, and abundant grace as we celebrate the birth of our Lord Jesus Christ. May His light shine brightly upon you this season!'\n  },\n  '12-26': {\n    holiday: 'Boxing Day',\n    subject: '🎁 Happy Boxing Day from RCCG Chapel of Solution (YAYA)!',\n    headline: 'Happy Boxing Day, {{name}}!',\n    imageUrl: 'https://plain-rice-5a97.sholadavid67.workers.dev/boxing_day.jpg',\n    caption: '🎁 *Happy Boxing Day, {{name}}!* 🎁\\n\\nMay this season of love, generosity, and fellowship bring fresh blessings your way.\\n\\nWith love from *RCCG Chapel of Solution (YAYA • LP8, Region 2 Zonal HQ)*! 💙🙌',\n    emailBody: 'May this season of love, generosity, and Christian fellowship bring fresh blessings, open doors, and joy to you and your loved ones.'\n  },\n  '01-01': {\n    holiday: 'New Year Day',\n    subject: '🎆 Happy New Year from RCCG Chapel of Solution (YAYA)!',\n    headline: 'Happy New Year, {{name}}!',\n    imageUrl: 'https://plain-rice-5a97.sholadavid67.workers.dev/new_year.jpg',\n    caption: '🎆 *Happy New Year, {{name}}!* 🎆\\n\\nWelcome to a brand-new year of open doors, divine speed, and greater heights in Christ!\\n\\nBlessings from *RCCG Chapel of Solution (YAYA • LP8, Region 2 Zonal HQ)*! 🚀🙏',\n    emailBody: 'Welcome to a brand-new year of open doors, divine speed, and greater heights in Christ! We are grateful to walk into this new year together with you.'\n  }\n};\n\nif (!holidays[lagosDate]) return [];\nreturn [{ json: holidays[lagosDate] }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -848,
+        -480
+      ],
+      "id": "b328d1d4-25de-42c8-bf00-8e550ac5c5de",
+      "name": "Check Holiday & Pick Flyer"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1dMq83CYQuOg9dN6LVzd4oTFlDQhUNssQm9rTBlQBVYE",
+          "mode": "list",
+          "cachedResultName": "COS YAYA BIODATA FORM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dMq83CYQuOg9dN6LVzd4oTFlDQhUNssQm9rTBlQBVYE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dMq83CYQuOg9dN6LVzd4oTFlDQhUNssQm9rTBlQBVYE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -624,
+        -480
+      ],
+      "id": "eebd9863-d313-4b19-88a6-2dc9117c35a8",
+      "name": "Get Active YAYA Members",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2f2ac462-d632-4fe3-95af-25ea2a3d195a",
+              "leftValue": "={{ $('Loop Over Members').item.json.EMAIL }}\n",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        48,
+        -464
+      ],
+      "id": "820f7d8e-6d52-47db-a075-ff5d2389ed24",
+      "name": "Has Valid Email?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/message/sendMedia/olushola-wa",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "44310930f7cbe81c60ddad6a64150507964baa64006ae464"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ '234' + String($json['WHATSAPP NUMBER']).replace(/[^0-9]/g, '').replace(/^234/, '').replace(/^0/, '') }}\",\n  \"mediatype\": \"image\",\n  \"mimetype\": \"image/jpeg\",\n  \"media\": \"{{ $('Check Holiday & Pick Flyer').item.json.imageUrl }}\",\n  \"caption\": {{ JSON.stringify($('Check Holiday & Pick Flyer').item.json.caption.replace('{' + '{name}' + '}', ((String($json['GENDER'] || '').trim().toLowerCase().startsWith('m') ? 'Brother ' : (String($json['GENDER'] || '').trim().toLowerCase().startsWith('f') ? 'Sister ' : '')) + $json['FULL NAME']).trim())) }},\n  \"delay\": 1200\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -144,
+        -464
+      ],
+      "id": "8a9c6573-4324-4c55-87c9-c4ea8746f793",
+      "name": "Send WhatsApp Flyer",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"RCCG Chapel of Solution YAYA\" <rccgcosyaya21@olusholaautomation.com.ng>",
+        "toEmail": "={{ $('Loop Over Members').item.json.EMAIL }}",
+        "subject": "={{ $('Check Holiday & Pick Flyer').item.json.subject }}\n",
+        "html": "=<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b132b;color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #1e293b;\">\n  <img src=\"{{ $('Check Holiday & Pick Flyer').item.json.imageUrl }}\" alt=\"RCCG Chapel of Solution YAYA Greeting\" style=\"width:100%;display:block;\" />\n  <div style=\"padding:28px 24px;\">\n    <h2 style=\"color:#38bdf8;margin:0 0 12px;\">{{ $('Check Holiday & Pick Flyer').item.json.headline.replace('{' + '{name}' + '}', ((String($('Loop Over Members').item.json['GENDER'] || '').trim().toLowerCase().startsWith('m') ? 'Brother ' : (String($('Loop Over Members').item.json['GENDER'] || '').trim().toLowerCase().startsWith('f') ? 'Sister ' : '')) + $('Loop Over Members').item.json['FULL NAME']).trim()) }}</h2>\n\n    <p style=\"color:#e2e8f0;font-size:15px;line-height:1.6;margin:0 0 18px;\">{{ $('Check Holiday & Pick Flyer').item.json.emailBody }}</p>\n    <p style=\"color:#94a3b8;font-size:13px;margin:0;border-top:1px solid #1e293b;padding-top:14px;\">\n      \n    </p>\n  </div>\n</div> \n\n<!-- RCCG Chapel of Solution YAYA Email Signature (Blue Theme, No Logo) -->\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"font-family: Arial, Helvetica, sans-serif; color: #1f2937; max-width: 540px; width: 100%; border-collapse: collapse; margin-top: 24px; border-top: 2px solid #e5e7eb;\">\n  <tr>\n    <td style=\"padding-top: 18px;\">\n      <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width: 100%; border-collapse: collapse;\">\n        <tr>\n          <td valign=\"top\" style=\"border-left: 4px solid #2563eb; padding-left: 16px;\">\n            <p style=\"margin: 0 0 3px; font-size: 15px; font-weight: bold; color: #0b2545; line-height: 1.3;\">\n              RCCG Chapel of Solution Young Adults and Youth Affairs Team\n            </p>\n            <p style=\"margin: 0 0 10px; font-size: 13px; font-weight: bold; color: #2563eb; line-height: 1.4;\">\n              RCCG Chapel of Solution Zonal Headquarters, Lagos Province 8\n            </p>\n            <p style=\"margin: 0 0 12px; font-size: 12.5px; color: #4b5563; line-height: 1.5;\">\n              📍 24, Afisi Street, off Babalola Street, Mushin, Lagos State.\n            </p>\n\n            <!-- WhatsApp Community CTA -->\n            <p style=\"margin: 0 0 6px; font-size: 12px; font-weight: bold; color: #374151;\">\n              Join our WhatsApp Community with the link below:\n            </p>\n            <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n              <tr>\n                <td style=\"background-color: #2563eb; border-radius: 5px;\">\n                  <a href=\"https://protect.checkpoint.com/v2/r02/___https://chat.whatsapp.com/DatCmX55ATl6tfqyd1ZQQK?s=cl&p=i&iam=2___.YzJlOmd0YmFuazI6YzpvOmM0NzRjMGZkNGY5MWExYjJhYzEzZTkyMjlkMjA5NjlmOjc6ZTlhZjo1NzU3Y2FlZWMxNDg3N2ZjMDA4YTM2YzZkYzNmMDQ1NWVmYTBlYjg4MTNmMTFlNzUwZWZiYmU4MDIxZjQzMmUwOmg6VDpO\" target=\"_blank\" style=\"display: inline-block; padding: 8px 16px; font-size: 12.5px; font-weight: bold; color: #ffffff; text-decoration: none;\">\n                    💬 Join RCCG YAYA WhatsApp Community\n                  </a>\n                </td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n      </table>\n    </td>\n  </tr>\n</table>\n\n\n",
+        "options": {
+          "appendAttribution": false,
+          "bccEmail": "rccgcosyaya21@olusholaautomation.com.ng",
+          "replyTo": "rccgcosyaya21@olusholaautomation.com.ng"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        272,
+        -480
+      ],
+      "id": "2227ec78-c9eb-4fb9-9be7-94733fc9daf4",
+      "name": "Send an Email",
+      "webhookId": "ef248294-f552-478e-a6e3-a192f54958f7",
+      "credentials": {
+        "smtp": {
+          "id": "WxwN39SNfmhfiVIb",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.floor(Math.random() * 11) + 10 }}\n"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        -480
+      ],
+      "id": "ce559e2c-4619-460d-85dd-a93fd071ab88",
+      "name": "Safe Anti-Ban Delay",
+      "webhookId": "ea1ca63e-64bb-441c-a535-f3d3b653c618"
+    },
+    {
+      "parameters": {
+        "chatId": "737087541",
+        "text": "=✅ RCCG YAYA Holiday Broadcast Complete! 🎉 Occasion: {{ $('Check Holiday & Pick Flyer').item.json.holiday }} 👥 Members Reached (WhatsApp + Email): {{ $('Get Active YAYA Members').all().length }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -192,
+        -736
+      ],
+      "id": "7a1f50eb-954e-45dd-8261-6b0c1d36966c",
+      "name": "Notify Founder on Telegram",
+      "webhookId": "6feb0ce9-6210-48f6-9aed-36720bd0937b",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -400,
+        -480
+      ],
+      "id": "292f87af-e501-4fa3-bdb3-b20b13934dbc",
+      "name": "Loop Over Members"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1072,
+        -480
+      ],
+      "id": "5f161be7-5612-4200-8bee-639de6c4287f",
+      "name": "7am Trigger"
+    }
+  ],
+  "pinData": {
+    "7am Trigger": [
+      {
+        "json": {
+          "timestamp": "2026-12-25T07:00:54.266+01:00",
+          "Readable date": "December 25th 2026, 7:00:54 am",
+          "Readable time": "7:00:54 am",
+          "Day of week": "Friday",
+          "Year": "2026",
+          "Month": "December",
+          "Day of month": "25",
+          "Hour": "07",
+          "Minute": "00",
+          "Second": "54",
+          "Timezone": "Africa/Lagos (UTC+01:00)"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Check Holiday & Pick Flyer": {
+      "main": [
+        [
+          {
+            "node": "Get Active YAYA Members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active YAYA Members": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Flyer": {
+      "main": [
+        [
+          {
+            "node": "Has Valid Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Email?": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safe Anti-Ban Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Safe Anti-Ban Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Safe Anti-Ban Delay": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Members": {
+      "main": [
+        [
+          {
+            "node": "Notify Founder on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send WhatsApp Flyer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7am Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Holiday & Pick Flyer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Lagos",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "175d2c71-36d5-43b9-ba6f-624f71511996",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "ag6muYekZzxzLGkV",
+  "tags": []
+}
