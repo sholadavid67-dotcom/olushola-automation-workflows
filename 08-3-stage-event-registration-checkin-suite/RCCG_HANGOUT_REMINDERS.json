@@ -1,0 +1,270 @@
+{
+  "name": "RCCG HANGOUT REMINDERS",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            },
+            {
+              "triggerAtHour": 10
+            },
+            {
+              "triggerAtHour": 16
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1040,
+        -416
+      ],
+      "id": "b031c6c8-b754-465b-953b-13cbde2cc4ce",
+      "name": "10am TIGGER"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo",
+          "mode": "list",
+          "cachedResultName": "YAYA HANGOUT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "STATUS",
+              "lookupValue": "Approved"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -704,
+        -416
+      ],
+      "id": "9ac80538-3f4d-48ad-827a-b9e529b487ee",
+      "name": "MEMBERS DATASHEET",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Event Date: December 5, 2026 (Africa/Lagos)\nconst now = new Date();\nconst lagosDateStr = now.toLocaleDateString('en-CA', { timeZone: 'Africa/Lagos' }); // YYYY-MM-DD\nconst lagosHour = parseInt(now.toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', hour12: false }), 10);\n\nlet emailType = 'NONE';\nlet subject = '';\nlet headline = '';\nlet bodyText = '';\n\nif (lagosDateStr === '2026-11-28' && lagosHour === 10) {\n  // 7 Days Before (10:00 AM)\n  emailType = '7_DAYS';\n  subject = '1 Week to Go! RCCG December Hangout 2026 🎉';\n  headline = '7 Days Until Hangout!';\n  bodyText = `We are just <strong>one week away</strong> from the <strong>RCCG Chapel of Solution December Hangout</strong>! Start getting your outfit ready to rep your team color and prepare for an unforgettable time of games, food, and fellowship.`;\n\n} else if (lagosDateStr === '2026-12-02' && lagosHour === 10) {\n  // 3 Days Before (10:00 AM)\n  emailType = '3_DAYS';\n  subject = '3 Days Left! Get Ready for Ndubiisi Park, Ikeja 🚌';\n  headline = 'Only 3 Days Left!';\n  bodyText = `The countdown is on! In just <strong>3 days</strong>, we gather at <strong>Ndubiisi Park, Ikeja</strong> by <strong>9:00 AM</strong>. Remember that a <strong>free bus</strong> will be available to convey attendees to the venue. Don't forget to bring your energy and team spirit!`;\n\n} else if (lagosDateStr === '2026-12-04' && lagosHour === 10) {\n  // 1 Day Before (10:00 AM)\n  emailType = '1_DAY';\n  subject = 'TOMORROW IS THE DAY! Your Entrance Pass Inside 🎟️';\n  headline = 'See You Tomorrow at 9:00 AM!';\n  bodyText = `Tomorrow is finally here! Please arrive early at <strong>Ndubiisi Park, Ikeja</strong> (or the free bus pickup point) and keep your <strong>Unique Entrance Code</strong> handy for smooth check-in at the gate.`;\n\n} else if (lagosDateStr === '2026-12-05' && lagosHour === 6) {\n  // Event Day Early Morning Reminder (6:00 AM)\n  emailType = 'EVENT_MORNING';\n  subject = 'TODAY IS THE DAY! See You at 9:00 AM at Ndubiisi Park 🎉';\n  headline = 'Good Morning! Hangout Starts at 9:00 AM!';\n  bodyText = `Good morning and Happy Hangout Day! Today we gather at <strong>Ndubiisi Park, Ikeja</strong> starting at <strong>9:00 AM</strong> sharp. Put on your team color, hop on the <strong>free bus</strong> if you're riding with the church, and have your <strong>Unique Entrance Code</strong> ready at the gate. Can't wait to see you there!`;\n\n} else if (lagosDateStr === '2026-12-05' && lagosHour === 16) {\n  // Same Day Appreciation & Survey (4:00 PM)\n  emailType = 'SURVEY';\n  subject = 'Thank You for Hanging Out With Us Today! 🙏';\n  headline = 'Thank You for Coming Today!';\n  bodyText = `Praise the Lord! Thank you for coming out today and making the <strong>RCCG Chapel of Solution December Hangout</strong> so fun and memorable. While the memories are still fresh, please take 1 minute to tell us what you enjoyed most and how we can make our next hangout even better!<br><br>\n  <div style=\"text-align: center; margin: 24px 0;\">\n    <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScTfZLVIZ5uc2nWrUBVINOmde-ewDPqaixwv8fSADtIOhI4Gg/viewform?usp=sharing&ouid=116651050462259209153\" style=\"background-color: #0b4f8a; color: #ffffff; padding: 14px 26px; text-decoration: none; font-weight: bold; border-radius: 6px; display: inline-block;\">Fill Out 1-Minute Feedback Survey</a>\n  </div>`;\n}\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    emailType,\n    subject,\n    headline,\n    bodyText\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        -416
+      ],
+      "id": "bf4a9316-5e3c-42cc-944b-a064c08cead2",
+      "name": "CODE"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6e3a874a-14dc-46db-8759-6ac6d9ece076",
+              "leftValue": "={{ $json.emailType }}",
+              "rightValue": "NONE",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -304,
+        -416
+      ],
+      "id": "e07e95e6-392e-4e8d-87c9-fdefdcdee5c4",
+      "name": "IF"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -112,
+        -448
+      ],
+      "id": "23143fc4-7c6a-497c-a735-767bb4dd6729",
+      "name": "LOOP"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        -416
+      ],
+      "id": "ac9a4aaa-dd7f-40e3-afd8-e83e341110d3",
+      "name": "WAIT",
+      "webhookId": "be5162f5-b733-4bc5-b339-2c6c4aae1b33"
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"RCCG Chapel of Solution YAYA\" <rccgcosyaya21@olusholaautomation.com.ng>",
+        "toEmail": "={{ $json.EMAIL }}",
+        "subject": "={{ $json.subject }}",
+        "html": "=<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #222222; line-height: 1.6; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n  <div style=\"background-color: #0b4f8a; color: #ffffff; padding: 20px; text-align: center;\">\n    <h2 style=\"margin: 0; font-size: 20px;\">RCCG Chapel of Solution YAYA – December Hangout</h2>\n    <p style=\"margin: 5px 0 0 0; font-size: 14px; opacity: 0.9;\">{{ $json.headline }}</p>\n  </div>\n\n  <div style=\"padding: 24px;\">\n    <p>Dear <strong>{{ $json['FULL NAME'] }}</strong>,</p>\n    <p>{{ $json.bodyText }}</p>\n\n    <div style=\"background-color: #f0f7ff; border: 2px dashed #0b4f8a; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;\">\n      <p style=\"margin: 0 0 4px 0; font-size: 11px; text-transform: uppercase; color: #555555;\">Your Gate Entrance Code &amp; Team</p>\n      <p style=\"margin: 0; font-size: 24px; font-weight: 900; color: #0b4f8a; letter-spacing: 2px;\"><strong>{{ $json['TICKET CODE'] }}</strong></p>\n      <p style=\"margin: 6px 0 0 0; font-size: 13px; color: #333333;\">Team Color: <strong>{{ $json['TEAM COLOUR'] }}</strong></p>\n    </div>\n\n    <p style=\"font-size: 13px; color: #555555;\">📅 <strong>Saturday, 5th December 2026</strong> | ⏰ <strong>9:00 AM</strong> | 📍 <strong>Ndubiisi Park, Ikeja</strong><br>📞 Enquiries: <strong>08133929174</strong> or <strong>07030859516</strong></p>\n\n    <p style=\"margin-bottom: 0;\">Warm regards,<br><strong>RCCG COS YAYA committees.</strong></p>\n  </div>\n</div><br><br>\n\n<!-- RCCG Chapel of Solution YAYA Email Signature (Blue Theme, No Logo) -->\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"font-family: Arial, Helvetica, sans-serif; color: #1f2937; max-width: 540px; width: 100%; border-collapse: collapse; margin-top: 24px; border-top: 2px solid #e5e7eb;\">\n  <tr>\n    <td style=\"padding-top: 18px;\">\n      <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width: 100%; border-collapse: collapse;\">\n        <tr>\n          <td valign=\"top\" style=\"border-left: 4px solid #2563eb; padding-left: 16px;\">\n            <p style=\"margin: 0 0 3px; font-size: 15px; font-weight: bold; color: #0b2545; line-height: 1.3;\">\n              RCCG Chapel of Solution Young Adults and Youth Affairs Team\n            </p>\n            <p style=\"margin: 0 0 10px; font-size: 13px; font-weight: bold; color: #2563eb; line-height: 1.4;\">\n              RCCG Chapel of Solution Zonal Headquarters, Lagos Province 8\n            </p>\n            <p style=\"margin: 0 0 12px; font-size: 12.5px; color: #4b5563; line-height: 1.5;\">\n              📍 24, Afisi Street, off Babalola Street, Mushin, Lagos State.\n            </p>\n\n            <!-- WhatsApp Community CTA -->\n            <p style=\"margin: 0 0 6px; font-size: 12px; font-weight: bold; color: #374151;\">\n              Join our WhatsApp Community with the link below:\n            </p>\n            <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n              <tr>\n                <td style=\"background-color: #2563eb; border-radius: 5px;\">\n                  <a href=\"https://protect.checkpoint.com/v2/r02/___https://chat.whatsapp.com/DatCmX55ATl6tfqyd1ZQQK?s=cl&p=i&iam=2___.YzJlOmd0YmFuazI6YzpvOmM0NzRjMGZkNGY5MWExYjJhYzEzZTkyMjlkMjA5NjlmOjc6ZTlhZjo1NzU3Y2FlZWMxNDg3N2ZjMDA4YTM2YzZkYzNmMDQ1NWVmYTBlYjg4MTNmMTFlNzUwZWZiYmU4MDIxZjQzMmUwOmg6VDpO\" target=\"_blank\" style=\"display: inline-block; padding: 8px 16px; font-size: 12.5px; font-weight: bold; color: #ffffff; text-decoration: none;\">\n                    💬 Join RCCG YAYA WhatsApp Community\n                  </a>\n                </td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n      </table>\n    </td>\n  </tr>\n</table>\n\n",
+        "options": {
+          "appendAttribution": false,
+          "bccEmail": "rccgcosyaya21@olusholaautomation.com.ng",
+          "replyTo": "rccgcosyaya21@gmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        -416
+      ],
+      "id": "1a26db2d-819e-464d-9a5a-b921f8486277",
+      "name": "Send an Email",
+      "webhookId": "10809a4d-8822-4902-8639-420259567002",
+      "credentials": {
+        "smtp": {
+          "id": "WxwN39SNfmhfiVIb",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "10am TIGGER": {
+      "main": [
+        [
+          {
+            "node": "MEMBERS DATASHEET",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MEMBERS DATASHEET": {
+      "main": [
+        [
+          {
+            "node": "CODE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CODE": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "LOOP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LOOP": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WAIT": {
+      "main": [
+        [
+          {
+            "node": "LOOP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "WAIT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Lagos",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "a993bd11-e735-4b2d-a6a9-0fed49f1a5c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "sg4UYp4PqnJx3OKT",
+  "tags": []
+}

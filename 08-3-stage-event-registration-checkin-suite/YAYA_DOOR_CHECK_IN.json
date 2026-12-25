@@ -1,0 +1,525 @@
+{
+  "name": "YAYA DOOR CHECK-IN",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo",
+          "mode": "list",
+          "cachedResultName": "YAYA HANGOUT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "TICKET CODE": "={{ $json['TICKET CODE'] }}",
+            "CHECK-IN STATUS": "Checked-in",
+            "CHECK-IN TIME": "={{ $now.setZone('Africa/Lagos').format('hh:mm a') }} {{ $('CHECK-IN FORM').item.json['GATE USHER'] }}"
+          },
+          "matchingColumns": [
+            "TICKET CODE"
+          ],
+          "schema": [
+            {
+              "id": "FULL NAME",
+              "displayName": "FULL NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PHONE NUMBER",
+              "displayName": "PHONE NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PAYMENT STATUS",
+              "displayName": "PAYMENT STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TEAM COLOUR",
+              "displayName": "TEAM COLOUR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RECEIPT LINK",
+              "displayName": "RECEIPT LINK",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "STATUS",
+              "displayName": "STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TICKET CODE",
+              "displayName": "TICKET CODE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CHECK-IN STATUS",
+              "displayName": "CHECK-IN STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CHECK-IN TIME",
+              "displayName": "CHECK-IN TIME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        -192
+      ],
+      "id": "07f8de29-0b15-40d3-8031-a9e3884e5afd",
+      "name": "DATA COLLECTION UPDATE",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['TICKET CODE'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    },
+                    "id": "c76dc52b-3485-421d-9733-56ab29490644"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Invalid"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5fabc8ab-f882-4751-8b69-c1c2b3d30918",
+                    "leftValue": "={{ $json['CHECK-IN STATUS'] }}",
+                    "rightValue": "Checked-in",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Duplicate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "23728ace-a5b6-4b23-9dbf-c5e4c507be4e",
+                    "leftValue": "={{ $json.STATUS }}",
+                    "rightValue": "Approved",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Valid"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -112,
+        -240
+      ],
+      "id": "79462882-c45d-4e2b-899d-b2db47c0019e",
+      "name": "SWITCH",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo",
+          "mode": "list",
+          "cachedResultName": "YAYA HANGOUT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18zNMH8tFidfXcJNeHPjLbF0Hkfww92ueqNG90TXppHo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "TICKET CODE",
+              "lookupValue": "={{ $json['TICKET UNIQUE CODE'].trim().toUpperCase() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -336,
+        -240
+      ],
+      "id": "37784356-7fc3-4bcb-9d28-8c607a3338f0",
+      "name": "DATABASE ",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "RCCG COS YAYA HANGOUT AND POTLUCK PICNIC DOOR CHECK-IN",
+        "formDescription": "Enter or scan the attendee’s ticket code below to validate entry.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "TICKET UNIQUE CODE",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Verify Ticket",
+          "customCss": "=/* Page Background & Font */\nbody {\n  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%) !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n}\n\n/* Main Card Container */\n.n8n-form, #n8n-form, form {\n  background: #ffffff !important;\n  max-width: 440px !important;\n  width: 100% !important;\n  border-radius: 20px !important;\n  padding: 36px 32px !important;\n  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n}\n\n/* Title & Description */\nh1, .form-header h1 {\n  color: #0f172a !important;\n  font-size: 22px !important;\n  font-weight: 800 !important;\n  letter-spacing: -0.02em !important;\n  text-align: center !important;\n  margin-bottom: 6px !important;\n}\n\n.form-header p {\n  color: #64748b !important;\n  font-size: 14px !important;\n  line-height: 1.5 !important;\n  text-align: center !important;\n  margin-bottom: 24px !important;\n}\n\n/* Field Label */\nlabel {\n  color: #334155 !important;\n  font-size: 12px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.06em !important;\n  text-transform: uppercase !important;\n  margin-bottom: 8px !important;\n  display: block !important;\n}\n\n/* Ticket Code Input Box */\ninput[type=\"text\"], input {\n  width: 100% !important;\n  height: 54px !important;\n  font-size: 18px !important;\n  font-weight: 600 !important;\n  letter-spacing: 0.08em !important;\n  text-align: center !important;\n  text-transform: uppercase !important;\n  color: #0f172a !important;\n  background-color: #f8fafc !important;\n  border: 2px solid #e2e8f0 !important;\n  border-radius: 12px !important;\n  padding: 0 16px !important;\n  transition: all 0.2s ease !important;\n}\n\ninput[type=\"text\"]:focus, input:focus {\n  outline: none !important;\n  background-color: #ffffff !important;\n  border-color: #10b981 !important;\n  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;\n}\n\n/* Submit Button */\nbutton[type=\"submit\"], .submit-btn {\n  width: 100% !important;\n  height: 52px !important;\n  margin-top: 12px !important;\n  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;\n  color: #ffffff !important;\n  font-size: 16px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.02em !important;\n  border: none !important;\n  border-radius: 12px !important;\n  cursor: pointer !important;\n  box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4) !important;\n  transition: transform 0.15s ease, box-shadow 0.15s ease !important;\n}\n\nbutton[type=\"submit\"]:hover, .submit-btn:hover {\n  transform: translateY(-1px) !important;\n  box-shadow: 0 14px 24px -5px rgba(16, 185, 129, 0.5) !important;\n}\n\nbutton[type=\"submit\"]:active {\n  transform: translateY(0) !important;\n}\n/* Extra Bold, Eye-Catching Label */\nlabel {\n  color: #0f172a !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  font-size: 13px !important;\n  font-weight: 900 !important;\n  letter-spacing: 0.12em !important;\n  text-transform: uppercase !important;\n  text-align: center !important;\n  display: block !important;\n  margin-bottom: 12px !important;\n}\n\n/* Red Asterisk Accent */\nlabel span, .required {\n  color: #ef4444 !important;\n  font-weight: 900 !important;\n}\n\n/* Thick, Ultra-Bold Input Box */\ninput[type=\"text\"], input {\n  width: 100% !important;\n  height: 62px !important;\n  padding: 0 20px !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  font-size: 22px !important;\n  font-weight: 900 !important;\n  letter-spacing: 0.12em !important;\n  text-align: center !important;\n  text-transform: uppercase !important;\n  color: #0f172a !important;\n  background-color: #f1f5f9 !important;\n  border: 2.5px solid #94a3b8 !important;\n  border-radius: 14px !important;\n  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06) !important;\n  transition: all 0.2s ease !important;\n}\n\n/* Bold, Clear Placeholder */\ninput[type=\"text\"]::placeholder, input::placeholder {\n  font-size: 15px !important;\n  font-weight: 600 !important;\n  letter-spacing: 0.05em !important;\n  text-transform: uppercase !important;\n  color: #64748b !important;\n}\n\ninput[type=\"text\"]:hover, input:hover {\n  border-color: #475569 !important;\n  background-color: #ffffff !important;\n}\n\ninput[type=\"text\"]:focus, input:focus {\n  outline: none !important;\n  background-color: #ffffff !important;\n  border-color: #059669 !important;\n  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 6px 16px rgba(16, 185, 129, 0.12) !important;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -560,
+        -240
+      ],
+      "id": "ab4c4007-2e82-46b2-86e0-2e94c20a82c2",
+      "name": "CHECK-IN FORM",
+      "webhookId": "76577779-ef8c-4734-bcae-05946270d21a"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "redirect",
+        "redirectUrl": "https://olusholaautomation.com.ng/form/76577779-ef8c-4734-bcae-05946270d21a",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        640,
+        -192
+      ],
+      "id": "2576cf09-ea7b-443c-94a5-f2ea40e7b95a",
+      "name": "REDIRECTING URL",
+      "webhookId": "93b4faab-dbf0-4acf-82ee-f5cf14c90aa1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formTitle": "Duplicate Scan Detected!",
+          "formDescription": "={{ $('CHECK-IN FORM').item.json['TICKET UNIQUE CODE'].toUpperCase() }}\n{{ $json['FULL NAME'] }}\nAlready checked in at {{ $json['CHECK-IN TIME'] }}\n",
+          "buttonLabel": "Verify Another Ticket →",
+          "customCss": "/* Dark Slate Kiosk Background */\nbody {\n  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%) !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  min-height: 100vh !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 24px 16px !important;\n  margin: 0 !important;\n}\n\n/* Main Card with Bold Amber Top Bar */\n.n8n-form, #n8n-form, .form-container, form, main > div {\n  background: #ffffff !important;\n  max-width: 440px !important;\n  width: 100% !important;\n  border-radius: 22px !important;\n  padding: 36px 28px 32px !important;\n  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;\n  border-top: 7px solid #f59e0b !important;\n  text-align: center !important;\n  box-sizing: border-box !important;\n}\n\n/* Amber Warning Pill Above Title */\nh1::before, .form-header h1::before {\n  content: \"⚠ ALREADY CHECKED IN\";\n  display: block;\n  width: fit-content;\n  margin: 0 auto 16px auto;\n  background: rgba(245, 158, 11, 0.14);\n  color: #b45309;\n  font-size: 11px;\n  font-weight: 900;\n  letter-spacing: 0.1em;\n  padding: 6px 14px;\n  border-radius: 999px;\n  border: 1px solid rgba(245, 158, 11, 0.38);\n}\n\n/* Bold Title */\nh1, .form-header h1 {\n  color: #0f172a !important;\n  font-size: 24px !important;\n  font-weight: 900 !important;\n  letter-spacing: -0.02em !important;\n  line-height: 1.25 !important;\n  margin: 0 0 20px 0 !important;\n}\n\n/* Warm Amber-Tinted Pass Box */\np, .form-header p {\n  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;\n  border: 2px dashed #f59e0b !important;\n  border-radius: 16px !important;\n  padding: 22px 18px 20px !important;\n  margin: 0 !important;\n  color: #78350f !important;\n  font-size: 14px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.05em !important;\n  line-height: 1.85 !important;\n  white-space: pre-line !important;\n  text-align: center !important;\n}\n\n/* Makes Line 1 (RCCGCOSYAYA-3300) Extra Large & Bold */\np::first-line, .form-header p::first-line {\n  color: #0f172a !important;\n  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace !important;\n  font-size: 21px !important;\n  font-weight: 900 !important;\n  letter-spacing: 0.1em !important;\n}\n\n/* Adds Action Instruction Pill Inside the Box */\np::after, .form-header p::after {\n  content: \"● VERIFY AT REGISTRATION DESK\";\n  display: block;\n  width: fit-content;\n  margin: 14px auto 0 auto;\n  background: #0f172a;\n  color: #fbbf24;\n  font-size: 10px;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  padding: 5px 14px;\n  border-radius: 999px;\n}\nbutton[type=\"submit\"], .submit-btn {\n  width: 100% !important;\n  height: 50px !important;\n  margin-top: 20px !important;\n  background: #0f172a !important;\n  color: #ffffff !important;\n  font-size: 15px !important;\n  font-weight: 800 !important;\n  letter-spacing: 0.04em !important;\n  border: none !important;\n  border-radius: 12px !important;\n  cursor: pointer !important;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        256,
+        -432
+      ],
+      "id": "2b4cfceb-32ad-45c0-a814-786cdc00532b",
+      "name": "DUPLICATE RECORD",
+      "webhookId": "c9c08208-0166-4dad-b43a-92337fb3d641"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formTitle": "=Welcome, {{ $('DATABASE ').item.json['FULL NAME'] }}!",
+          "formDescription": "={{ $('CHECK-IN FORM').item.json['TICKET UNIQUE CODE'].toUpperCase() }}\n{{ $('DATABASE ').item.json['TEAM COLOUR'].toUpperCase() }}\nChecked in at {{ $now.setZone('Africa/Lagos').toFormat('h:mm a') }}\n",
+          "buttonLabel": "Verify Another Ticket →",
+          "customCss": "/* Dark Slate Kiosk Background */\nbody {\n  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%) !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  min-height: 100vh !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 24px 16px !important;\n  margin: 0 !important;\n}\n\n/* Main Verified Card with Bold Green Top Bar */\n.n8n-form, #n8n-form, .form-container, form, main > div {\n  background: #ffffff !important;\n  max-width: 440px !important;\n  width: 100% !important;\n  border-radius: 20px !important;\n  padding: 36px 30px 32px !important;\n  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;\n  border-top: 6px solid #10b981 !important;\n  text-align: center !important;\n  box-sizing: border-box !important;\n}\n\n/* Green Status Pill Above Attendee Name */\nh1::before, .form-header h1::before {\n  content: \"✓ ACCESS GRANTED • VERIFIED\";\n  display: block;\n  width: fit-content;\n  margin: 0 auto 16px auto;\n  background: rgba(16, 185, 129, 0.14);\n  color: #059669;\n  font-size: 11px;\n  font-weight: 900;\n  letter-spacing: 0.1em;\n  padding: 6px 14px;\n  border-radius: 999px;\n  border: 1px solid rgba(16, 185, 129, 0.35);\n}\n\n/* Attendee Name Title */\nh1, .form-header h1 {\n  color: #0f172a !important;\n  font-size: 24px !important;\n  font-weight: 900 !important;\n  letter-spacing: -0.02em !important;\n  line-height: 1.25 !important;\n  margin: 0 0 8px 0 !important;\n}\n\n/* Message Container */\np, .form-header p {\n  color: #475569 !important;\n  font-size: 15px !important;\n  line-height: 1.5 !important;\n  margin: 0 !important;\n}\n/* Refined Digital Pass Box */\np, .form-header p {\n  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;\n  border: 2px dashed #cbd5e1 !important;\n  border-radius: 16px !important;\n  padding: 22px 18px 20px !important;\n  margin: 0 !important;\n  color: #334155 !important;\n  font-size: 14px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.06em !important;\n  line-height: 1.85 !important;\n  white-space: pre-line !important;\n  text-align: center !important;\n}\n\n/* Makes Line 1 (RCCGCOSYAYA-3300) Extra Large & Bold */\np::first-line, .form-header p::first-line {\n  color: #0f172a !important;\n  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace !important;\n  font-size: 21px !important;\n  font-weight: 900 !important;\n  letter-spacing: 0.1em !important;\n}\n\n/* Adds a Clean Green Validated Footer Pill Inside the Box */\np::after, .form-header p::after {\n  content: \"● PASS ACTIVE • NDUBIISI PARK\";\n  display: block;\n  width: fit-content;\n  margin: 14px auto 0 auto;\n  background: #0f172a;\n  color: #10b981;\n  font-size: 10px;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  padding: 5px 14px;\n  border-radius: 999px;\n}\nbutton[type=\"submit\"], .submit-btn {\n  width: 100% !important;\n  height: 50px !important;\n  margin-top: 20px !important;\n  background: #0f172a !important;\n  color: #ffffff !important;\n  font-size: 15px !important;\n  font-weight: 800 !important;\n  letter-spacing: 0.04em !important;\n  border: none !important;\n  border-radius: 12px !important;\n  cursor: pointer !important;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        368,
+        -192
+      ],
+      "id": "3d83b725-1525-4dad-bf81-1c0c8ac18de2",
+      "name": "ACCESS GRANTED",
+      "webhookId": "fc803665-393e-46f9-b3fe-2ffe845763dc"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": []
+        },
+        "options": {
+          "formTitle": "ACCESS DENIED • INVALID TICKET",
+          "formDescription": "=Code \"{{ $('CHECK-IN FORM').item.json['TICKET UNIQUE CODE'] }}\" was not found on the approved list. Kindly enter the correct ticket unique code or visit the registration desk for clarification.\n",
+          "buttonLabel": "Verify Another Ticket →",
+          "customCss": "/* Page Background Matching Check-In Kiosk */\nbody {\n  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%) !important;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;\n  min-height: 100vh !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 24px 16px !important;\n  margin: 0 !important;\n}\n\n/* Main Result Card */\n.n8n-form, #n8n-form, .form-container, form, main > div {\n  background: #ffffff !important;\n  max-width: 440px !important;\n  width: 100% !important;\n  border-radius: 20px !important;\n  padding: 40px 32px !important;\n  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;\n  border-top: 6px solid #ef4444 !important;\n  text-align: center !important;\n  box-sizing: border-box !important;\n}\n\n/* Red Status Badge Above Title */\nh1::before, .form-header h1::before {\n  content: \"✕ ENTRY BLOCKED\";\n  display: block;\n  width: fit-content;\n  margin: 0 auto 16px auto;\n  background: rgba(239, 68, 68, 0.12);\n  color: #dc2626;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  padding: 6px 14px;\n  border-radius: 999px;\n  border: 1px solid rgba(239, 68, 68, 0.3);\n}\n\n/* Bold Title */\nh1, .form-header h1 {\n  color: #0f172a !important;\n  font-size: 22px !important;\n  font-weight: 900 !important;\n  letter-spacing: -0.02em !important;\n  line-height: 1.3 !important;\n  margin: 0 0 12px 0 !important;\n}\n\n/* Message Text */\np, .form-header p {\n  color: #475569 !important;\n  font-size: 15px !important;\n  font-weight: 500 !important;\n  line-height: 1.6 !important;\n  margin: 0 !important;\n}\n/* Turns the Markdown Link into a Sleek Action Button */\np a, .form-header p a {\n  display: block !important;\n  width: 100% !important;\n  margin-top: 16px !important;\n  padding: 13px 16px !important;\n  background: #0f172a !important;\n  color: #ffffff !important;\n  font-size: 14px !important;\n  font-weight: 800 !important;\n  letter-spacing: 0.04em !important;\n  text-decoration: none !important;\n  border-radius: 12px !important;\n  box-sizing: border-box !important;\n  transition: opacity 0.2s ease !important;\n}\n\np a:hover, .form-header p a:hover {\n  opacity: 0.9 !important;\n}\nbutton[type=\"submit\"], .submit-btn {\n  width: 100% !important;\n  height: 50px !important;\n  margin-top: 20px !important;\n  background: #0f172a !important;\n  color: #ffffff !important;\n  font-size: 15px !important;\n  font-weight: 800 !important;\n  letter-spacing: 0.04em !important;\n  border: none !important;\n  border-radius: 12px !important;\n  cursor: pointer !important;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        272,
+        16
+      ],
+      "id": "371cf5c2-1de3-4aa8-8a70-e50baf9a2f59",
+      "name": "ENTRY BLOCKED",
+      "webhookId": "f679fea4-cfab-4d5d-8514-4c2356fbc070"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "DATA COLLECTION UPDATE": {
+      "main": [
+        [
+          {
+            "node": "ACCESS GRANTED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SWITCH": {
+      "main": [
+        [
+          {
+            "node": "ENTRY BLOCKED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DUPLICATE RECORD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DATA COLLECTION UPDATE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ENTRY BLOCKED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DATABASE ": {
+      "main": [
+        [
+          {
+            "node": "SWITCH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CHECK-IN FORM": {
+      "main": [
+        [
+          {
+            "node": "DATABASE ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DUPLICATE RECORD": {
+      "main": [
+        [
+          {
+            "node": "REDIRECTING URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ACCESS GRANTED": {
+      "main": [
+        [
+          {
+            "node": "REDIRECTING URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ENTRY BLOCKED": {
+      "main": [
+        [
+          {
+            "node": "REDIRECTING URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "REDIRECTING URL": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Lagos",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 60,
+    "availableInMCP": false
+  },
+  "versionId": "da7fb57c-e25f-4b2e-a6fd-9dd2907b209c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "8qIOlocuqfSwE3Bb",
+  "tags": []
+}
