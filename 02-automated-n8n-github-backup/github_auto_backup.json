@@ -1,0 +1,259 @@
+{
+  "name": "github auto backup",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -480,
+        -272
+      ],
+      "id": "401f50df-d698-4521-9b83-a16bb40e5673",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -32,
+        -272
+      ],
+      "id": "f36fe37f-8fdd-4bf8-986c-e20f2e5afbd5",
+      "name": "Loop Over Items",
+      "notesInFlow": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -272
+      ],
+      "id": "b85d18b1-8d65-4165-b584-ea54db5e7495",
+      "name": "n8n workflows",
+      "credentials": {
+        "n8nApi": {
+          "id": "8sUzD5JLGZhbpvbC",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "sholadavid67-dotcom",
+          "mode": "list",
+          "cachedResultName": "sholadavid67-dotcom",
+          "cachedResultUrl": "https://github.com/sholadavid67-dotcom"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "n8n-workflows-backup",
+          "mode": "list",
+          "cachedResultName": "n8n-workflows-backup",
+          "cachedResultUrl": "https://github.com/sholadavid67-dotcom/n8n-workflows-backup"
+        },
+        "filePath": "=workflows/{{ $('Loop Over Items').item.json.name.replace(/[^a-zA-Z0-9_-]/g, '_') }}.json\n\n\n",
+        "fileContent": "={{ JSON.stringify($json, null, 2) }}\n",
+        "commitMessage": "=Backup: {{ $json.name }}\n"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        -208
+      ],
+      "id": "717add43-a879-4510-b365-4b11a461b995",
+      "name": "github",
+      "webhookId": "ae1dd8fa-cdeb-4fb7-9a9d-89e86a67f359",
+      "credentials": {
+        "githubApi": {
+          "id": "lEqI0IQg1vVf3JFL",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_TOKEN",
+        "text": "=✅ *n8n Daily GitHub Backup Complete*\n\n📦 *Workflows Backed Up:* {{ $items(\"Loop Over Items\").length }}\n📅 *Date:* {{ $now.format('dd MMM yyyy, hh:mm a') }}\n🔗 *Repo:* github.com/sholadavid67-dotcom/n8n-workflows-backup\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        -400
+      ],
+      "id": "cd8c9dfb-bbea-48e0-8292-edbdedb7214a",
+      "name": "Send a text message",
+      "webhookId": "210fa696-ce9b-43f8-831c-f87e6f454906",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "telegramApi": {
+          "id": "Zd1CoOkjefEu5wAe",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "sholadavid67-dotcom",
+          "mode": "list",
+          "cachedResultName": "sholadavid67-dotcom",
+          "cachedResultUrl": "https://github.com/sholadavid67-dotcom"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "n8n-workflows-backup",
+          "mode": "list",
+          "cachedResultName": "n8n-workflows-backup",
+          "cachedResultUrl": "https://github.com/sholadavid67-dotcom/n8n-workflows-backup"
+        },
+        "filePath": "=workflows/{{ $('Loop Over Items').item.json.name.replace(/[^a-zA-Z0-9_-]/g, '_') }}.json",
+        "fileContent": "={{ JSON.stringify($('Loop Over Items').item.json, null, 2) }}",
+        "commitMessage": "=Create backup: {{ $('Loop Over Items').item.json.name }}"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        -112
+      ],
+      "id": "28db8a23-e973-46db-8b9c-4588b1e2ea4b",
+      "name": "Create a file",
+      "webhookId": "398a889a-e359-4a16-a9e2-a5a28662aee0",
+      "credentials": {
+        "githubApi": {
+          "id": "lEqI0IQg1vVf3JFL",
+          "name": "GitHub account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "n8n workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "github",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n workflows": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "github": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a file": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Lagos",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "1c0d0444-9705-4245-bc35-5252184cee55",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "BtcCHVTAsLbaEcL5",
+  "tags": []
+}
