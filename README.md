@@ -6,7 +6,7 @@
 *AI Workflow Automation Engineer & Technical Educator | Lagos, Nigeria*
 
 * 🌐 **Live Portfolio & Interactive AI Sales Assistant:** [olusholaautomation.com.ng](https://olusholaautomation.com.ng)
-* 💬 **Direct Consultation:** [Message on WhatsApp](https://wa.me) or email at updates@olusholaautomation.com.ng/sholadavid67@gmail.com 
+* 💬 **Direct Consultation:** [Message on WhatsApp](https://wa.me) or email at updates@olusholaautomation.com.ng or sholadavid67@gmail.com 
 
 ---
 
