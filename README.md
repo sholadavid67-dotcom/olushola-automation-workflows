@@ -1,7 +1,39 @@
-# AI Agents & n8n Workflows — Olushola David Omoshowon
-Live Portfolio: [olusholaautomation.com.ng](https://olusholaautomation.com.ng)
+Olushola Automation — Production n8n & Agentic AI Workflows
 
-### Featured Systems
-![WhatsApp AI Sales Agent](whatsapp-ai-agent.png)
-![Two-Lock Bank Transfer Verifier](bank-transfer-verifier.png)
-![AI Receipt Auditor](finance-ledger.png)
+Engineered by Olushola David Omoshowon
+AI Workflow Automation Engineer & Technical Educator | Lagos, Nigeria
+🌐 Live Portfolio & Interactive AI Sales Assistant: olusholaautomation.com.ng
+💬 Direct Consultation: Message on WhatsApp
+
+About This Repository
+
+This repository showcases production-grade n8n automation workflows and multimodal AI agents designed, self-hosted, and deployed for businesses, event organizers, and community organizations. Every system emphasizes deterministic data validation, idempotency, anti-fraud guardrails, and clear operational reporting.
+
+Production Workflow Directory
+
+
+#	Workflow Architecture	Primary Stack	Core Business Outcome
+01
+	Multi-Channel Seasonal & Community Broadcast Greeter	n8n • Evolution API • Brevo SMTP • Google Sheets	Zero-touch 7:00 AM holiday WhatsApp flyer + HTML email broadcasts with gender-aware personalization and anti-ban pacing
+02
+	Automated n8n-to-GitHub Disaster Recovery Backup	n8n • n8n REST API • GitHub API • Telegram	Automated scheduled export and version-controlled GitHub backup of all self-hosted production workflows
+03
+	Multimodal WhatsApp AI Sales & Booking Agent	n8n • Evolution API • Google Gemini • Calendar	24/7 WhatsApp assistant transcribing voice notes, reading images, checking live calendar slots, and booking Google Meet calls
+04
+	Two-Lock AI Bank Transfer & Receipt Verifier	n8n • Gemini Vision OCR • Gmail • SMS Webhook	Dual-verification anti-fraud ledger blocking fake/duplicate transfer receipts via NIP Session ID + live bank alert matching
+05
+	24/7 Web AI Sales & Discovery Call Booking Agent	n8n • Webhooks • Google Gemini • Brevo SMTP	Live website chat agent qualifying leads, answering automation queries, and scheduling discovery calls end-to-end
+06
+	Multimodal AI Receipt Auditor & Cashflow Tracker	n8n • Gemini Vision OCR • Telegram • Google Drive	Converts Telegram receipt photos into structured ledger rows in 4 seconds with high-spend approval routing
+07
+	Zero-Latency Client Lead Intake & Onboarding Engine	n8n • Webhooks • Google Sheets • Evolution API	Instant web form deduplication, CRM logging, and sub-3-second WhatsApp + HTML email client onboarding
+08
+	3-Stage Event Registration & Gate Check-In Suite	n8n • Webhooks • Brevo SMTP • Google Sheets	End-to-end attendee registration, 1-click organizer approval, countdown reminders, and 2-second duplicate-proof gate check-in
+
+Production Workflow DirectoryExport to Sheets
+
+Infrastructure & Engineering Standards
+
+• Self-Hosted Cloud Stack: Ubuntu Linux VPS, Docker, Caddy Reverse Proxy (automated SSL), PostgreSQL, Evolution API, and n8n.
+• Reliability & Security: Credential vault isolation, exponential backoff retries, global Telegram error alerting, and idempotent webhook processing.
+Need a custom AI agent or workflow automation built for your business? Visit olusholaautomation.com.ng or reach out directly via WhatsApp.
