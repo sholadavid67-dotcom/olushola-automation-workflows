@@ -54,8 +54,8 @@ This repository showcases production-grade **n8n automation workflows** and **mu
 Combining enterprise financial transaction security experience with hands-on systems engineering, he founded **[Olushola Automation](https://olusholaautomation.com.ng)** to help SMEs, agencies, and organizations replace repetitive manual operations with resilient, self-hosted AI agents, WhatsApp sales & booking systems, and Vision OCR payment-verification pipelines.
 
 * 🌐 **Website & Live AI Assistant:** [olusholaautomation.com.ng](https://olusholaautomation.com.ng)
-* 💼 **LinkedIn:** [Olushola David Omoshowon](https://linkedin.com)
-* 💬 **WhatsApp Direct:** [Chat on WhatsApp](https://wa.me)
+* 💼 **LinkedIn:** [Olushola David Omoshowon](www.linkedin.com/in/olushola-omoshowon-1571a5104)
+* 💬 **WhatsApp Direct:** [Chat on WhatsApp](https://wa.me/2349151039265)
 
 <br clear="all" />
 
