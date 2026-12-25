@@ -1,0 +1,316 @@
+{
+  "name": "Bank Credit Alert Collector",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bank-sms-alert",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -1328,
+        -480
+      ],
+      "id": "f765637f-7122-4861-bf79-3abd8d3930a3",
+      "name": "Webhook",
+      "webhookId": "3cbc500a-c00f-406f-b067-73bc7f191803"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "includeSpamTrash": true,
+          "q": "(from:gtbank.com OR from:accessbankplc.com OR from:zenithbank.com OR from:ubagroup.com OR from:firstbanknigeria.com OR from:moniepoint.com OR from:opayweb.com OR from:kuda.com) (\"Credit\" OR \"CR\" OR \"inward transfer\")"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1312,
+        -320
+      ],
+      "id": "1a617c59-1c25-4f87-9ff5-c6435a1f6258",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5J9jNelE7jKxldgI",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06f4b030-ab06-40f7-b027-0f1b7e7dc2be",
+              "name": "source",
+              "value": "={{ $json.body?.source || 'EMAIL' }}",
+              "type": "string"
+            },
+            {
+              "id": "acd3a657-9199-4384-934e-4a742f4b5b95",
+              "name": "raw_alert",
+              "value": "={{ $json.body?.text || ($json.subject + ' — ' + ($json.snippet || $json.text)) }}",
+              "type": "string"
+            },
+            {
+              "id": "96c4f140-72da-4e81-af1a-6f50fc2954bf",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1088,
+        -432
+      ],
+      "id": "e6aa8571-563d-428f-99c8-b94856e849bd",
+      "name": "Normalize Alert"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Analyze this Nigerian bank SMS or Email alert. Determine if it is an incoming CREDIT (money received) alert—ignore debits, OTPs, and promos.\nReturn ONLY valid raw JSON with no markdown backticks:\n{\n  \"is_credit\": true,\n  \"bank_name\": \"Bank name (e.g. GTBank, OPay, Moniepoint, Access)\",\n  \"amount_ngn\": 0,\n  \"sender_or_narration\": \"Sender full name or narration\",\n  \"session_id\": \"30-digit NIP Session ID or Reference if present, otherwise empty string\"\n}\n\nAlert text: {{ $json.raw_alert }}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -864,
+        -432
+      ],
+      "id": "eaf06b5c-b336-4e97-a36e-d4a0b962a665",
+      "name": "Parse_Bank_Alert",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.content?.parts?.[0]?.text || $json.text || '{}';\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nconst parsed = JSON.parse(cleaned);\nreturn [{\n  json: {\n    ...parsed,\n    source: $('Normalize Alert').item.json.source\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        -432
+      ],
+      "id": "8f8d382d-4056-441d-afe5-8f452acf7ef7",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "BANK CREDITS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Alert Timestamps": "={{ $now.setZone('Africa/Lagos').toFormat(\"dd LLL yyyy, HH:mm:ss\") }}",
+            "Source (SMS or EMAIL)": "={{ $json.source }}",
+            "Bank Name": "={{ $('Normalize Alert').item.json.raw_alert }}",
+            "Amount NGN": "={{ $('Normalize Alert').item.json.source }}",
+            "Sender or Narration": "= {{ $json.sender_or_narration }}",
+            "Session ID": "={{ $('Normalize Alert').item.json.raw_alert }}",
+            "Claimed (NO / YES)": "No"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Alert Timestamps",
+              "displayName": "Alert Timestamps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source (SMS or EMAIL)",
+              "displayName": "Source (SMS or EMAIL)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bank Name",
+              "displayName": "Bank Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount NGN",
+              "displayName": "Amount NGN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender or Narration",
+              "displayName": "Sender or Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Session ID",
+              "displayName": "Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Claimed (NO / YES)",
+              "displayName": "Claimed (NO / YES)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -272,
+        -432
+      ],
+      "id": "0d098b4e-e119-4840-babc-c711648df466",
+      "name": "Log Bank Credit",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Alert": {
+      "main": [
+        [
+          {
+            "node": "Parse_Bank_Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse_Bank_Alert": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Log Bank Credit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0bd58c9a-5ffc-4ccc-abf5-6d191c73b46d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "fKtVtjV4I4h9KGpn",
+  "tags": []
+}

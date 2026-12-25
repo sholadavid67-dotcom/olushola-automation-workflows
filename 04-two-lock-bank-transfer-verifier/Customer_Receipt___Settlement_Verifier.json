@@ -1,0 +1,1181 @@
+{
+  "name": "Customer Receipt & Settlement Verifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "verify-customer-receipt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -2400,
+        -800
+      ],
+      "id": "8a41defe-df12-47e6-888d-5dd2f4015bdd",
+      "name": "Webhook",
+      "webhookId": "7015f0b5-57d2-4ff5-b348-f0244db18d5a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "03fa0c8c-4aa1-4f38-8f3b-c79550d895ea",
+              "leftValue": "={{ $json.body.data.key.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "02f2ae67-0a2a-4e5b-b754-d3dd30ab00c7",
+              "leftValue": "={{ $json.body.data.message.imageMessage }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2176,
+        -800
+      ],
+      "id": "779a367d-6e2b-4456-9c48-3fce1783b206",
+      "name": "If_Image"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/chat/getBase64FromMediaMessage/olushola-wa",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"message\":{\"key\":{\"id\":\"{{ $('Webhook').item.json.body.data.key.id }}\"}},\"convertToMp4\":false}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -1952,
+        -864
+      ],
+      "id": "92f296d3-d832-4fa7-a724-6d8cca5a4833",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash"
+        },
+        "text": "Analyze this Nigerian bank transfer receipt screenshot (GTBank, Access, Zenith, UBA, FirstBank, OPay, Moniepoint, Kuda, PalmPay).\nReturn ONLY valid raw JSON with no markdown backticks:\n{\n  \"is_receipt\": true,\n  \"sender_name\": \"Full name of sender\",\n  \"amount_ngn\": 0,\n  \"bank_name\": \"Sending bank or fintech\",\n  \"session_id\": \"Exact 30-digit NIP Session ID or Transaction Reference\",\n  \"status_text\": \"Successful or Pending or Failed\"\n}\n",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -1504,
+        -864
+      ],
+      "id": "2de92edd-6df9-4b67-a008-f42de8e7101e",
+      "name": "Extract_Receipt",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.content?.parts?.[0]?.text || $json.text || '{}';\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nconst data = JSON.parse(cleaned);\n\nreturn [{\n  json: {\n    ...data,\n    amount_ngn: Number(String(data.amount_ngn || 0).replace(/[^0-9.]/g, '')),\n    status_text: String(data.status_text || '').toLowerCase()\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1280,
+        -864
+      ],
+      "id": "d8af2353-8fa7-4ec9-8331-befbb8f69244",
+      "name": "Parse_Receipt_JSON"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "data",
+          "mimeType": "image/jpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -1728,
+        -864
+      ],
+      "id": "4a17caa3-7796-45f0-a303-cbd6dbc96faf",
+      "name": "Move Base64 String to File"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 85387266,
+          "mode": "list",
+          "cachedResultName": "Customer Receipts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=85387266"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Session ID Ref",
+              "lookupValue": "={{ $json.session_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1040,
+        -864
+      ],
+      "id": "959c2306-d236-40f3-8f52-12349e5daf68",
+      "name": "Check_Duplicate_Receipt",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c160dec8-72b3-4bab-a3b0-deb3331dae50",
+              "leftValue": "={{ $('Parse_Receipt_JSON').item.json.session_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6766cdcb-9982-4364-b2e9-2af391e91601",
+              "leftValue": "={{ $('Parse_Receipt_JSON').item.json.status_text }}",
+              "rightValue": "SUCCESS",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "83aa01c6-b3e8-4ab6-b6af-423bea14e4d2",
+              "leftValue": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -832,
+        -864
+      ],
+      "id": "3b2fc93a-a2e3-4b49-9a8a-1a700e47c922",
+      "name": "Is_New_Receipt"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 85387266,
+          "mode": "list",
+          "cachedResultName": "Customer Receipts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=85387266"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "REJECTED/DUPLICATE",
+            "Sender Name": "={{ $('Parse_Receipt_JSON').item.json.sender_name }}",
+            "Amount NGN": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}",
+            "Bank Name": "={{ $('Parse_Receipt_JSON').item.json.bank_name }}",
+            "Session ID Ref": "={{ $('Parse_Receipt_JSON').item.json.session_id }}",
+            "Receipt Timestamp": "={{ $now.setZone('Africa/Lagos').toFormat(\"dd LLL yyyy, HH:mm:ss\") }}\n"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receipt Timestamp",
+              "displayName": "Receipt Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Session ID Ref",
+              "displayName": "Session ID Ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sender Name",
+              "displayName": "Sender Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amount NGN",
+              "displayName": "Amount NGN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bank Name",
+              "displayName": "Bank Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Phone",
+              "displayName": "Customer Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -592,
+        -688
+      ],
+      "id": "96f41fd9-f77c-4694-858b-04ae17a11f7b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "= \n🚨 REJECTED RECEIPT: Duplicate Session ID or non-successful transfer detected from {{ $('Webhook').item.json.body.data.pushName || 'Customer' }}! Hold dispatch.\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        -688
+      ],
+      "id": "e1e3d9a5-5b7d-4d36-96dd-f2ba0b00c981",
+      "name": "Send a text message",
+      "webhookId": "327e4474-4055-4eca-ab87-ce5d16c3a7fb",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        -1024
+      ],
+      "id": "17fa2802-3c49-4446-9d68-2a57ab01c4fc",
+      "name": "Wait_For_Settlement",
+      "webhookId": "60b91ad2-04b9-4518-b663-dbd233712d46"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "BANK CREDITS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Amount NGN",
+              "lookupValue": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}"
+            },
+            {
+              "lookupColumn": "Claimed (NO / YES)",
+              "lookupValue": "NO"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -384,
+        -1024
+      ],
+      "id": "7fd878bf-8028-431a-a58a-7dcd9266cdba",
+      "name": "Find_Matching_Bank_Credit",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "aacf41a4-cc3f-440e-a3c4-c866d121c4b7",
+              "leftValue": "={{ $json.Alert_Timestamp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -160,
+        -1024
+      ],
+      "id": "88d51c99-e5b1-41da-a172-92dc42e5a108",
+      "name": "Is_Settled_In_Bank"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "BANK CREDITS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Alert Timestamps": "=Alert_Timestamp ({{ $json.Alert_Timestamp }}",
+            "Claimed (NO / YES)": "YES",
+            "Bank Name": "={{ $('Parse_Receipt_JSON').item.json.bank_name }}",
+            "Amount NGN": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}",
+            "Sender or Narration": "={{ $('Parse_Receipt_JSON').item.json.sender_name }}",
+            "Session ID": "={{ $('Parse_Receipt_JSON').item.json.session_id }}"
+          },
+          "matchingColumns": [
+            "Alert Timestamps"
+          ],
+          "schema": [
+            {
+              "id": "Alert Timestamps",
+              "displayName": "Alert Timestamps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source (SMS or EMAIL)",
+              "displayName": "Source (SMS or EMAIL)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bank Name",
+              "displayName": "Bank Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount NGN",
+              "displayName": "Amount NGN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender or Narration",
+              "displayName": "Sender or Narration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Session ID",
+              "displayName": "Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Claimed (NO / YES)",
+              "displayName": "Claimed (NO / YES)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -1216
+      ],
+      "id": "190b73d9-f814-47de-97c0-aaa93dc80459",
+      "name": "Mark_Credit_Claimed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 85387266,
+          "mode": "list",
+          "cachedResultName": "Customer Receipts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=85387266"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "VERIFIED_SETTLED",
+            "Sender Name": "={{ $('Parse_Receipt_JSON').item.json.sender_name }}",
+            "Session ID Ref": "={{ $('Parse_Receipt_JSON').item.json.session_id }}",
+            "Amount NGN": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}",
+            "Bank Name": "={{ $('Parse_Receipt_JSON').item.json.bank_name }}",
+            "Receipt Timestamp": "={{ $now.setZone('Africa/Lagos').toFormat(\"dd LLL yyyy, HH:mm:ss\") }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receipt Timestamp",
+              "displayName": "Receipt Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Session ID Ref",
+              "displayName": "Session ID Ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender Name",
+              "displayName": "Sender Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount NGN",
+              "displayName": "Amount NGN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bank Name",
+              "displayName": "Bank Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Phone",
+              "displayName": "Customer Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        288,
+        -1216
+      ],
+      "id": "77efe825-96c0-40a4-94c1-597d06354c65",
+      "name": "Log_Verified_Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/message/sendText/olushola-wa",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={\n  \"number\": \"{{ $('Webhook').item.json.body.data.key.remoteJid }}\",\n  \"text\": \"✅ *Payment Confirmed & Settled!*\\n\\nHi {{ $('Parse_Receipt_JSON').item.json.sender_name }}, we have confirmed your transfer of *₦{{ $('Parse_Receipt_JSON').item.json.amount_ngn.toLocaleString() }}* (Ref: {{ $('Parse_Receipt_JSON').item.json.session_id }}) in our bank account.\\n\\nYour order is now approved for dispatch!\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        512,
+        -1216
+      ],
+      "id": "360dac22-22c5-4195-8ad0-df433a667b65",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "chatId": "737087541",
+        "text": "=💰 VERIFIED & SETTLED: ₦{{ $('Parse_Receipt_JSON').item.json.amount_ngn.toLocaleString() }} from {{ $('Parse_Receipt_JSON').item.json.sender_name }} — Matched via {{ $('Find_Matching_Bank_Credit').item.json.Source }} alert! Safe to dispatch.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        736,
+        -1216
+      ],
+      "id": "a3a6a8af-7d92-4d3e-a5ac-6d2b41c58ef9",
+      "name": "Notify_Merchant_Settled",
+      "webhookId": "949a54cb-5f66-45f0-9e48-3febdc3a63a1",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM",
+          "mode": "list",
+          "cachedResultName": "CLIENT TRANSFER VERIFIER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 85387266,
+          "mode": "list",
+          "cachedResultName": "Customer Receipts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JWwLoZpuMt6ehjLonY7FO5sAfEk7YuvdPfLTNzzjyYM/edit#gid=85387266"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "PENDING_BANK_ALERT",
+            "Sender Name": "={{ $('Parse_Receipt_JSON').item.json.sender_name }}",
+            "Amount NGN": "={{ $('Parse_Receipt_JSON').item.json.amount_ngn }}",
+            "Session ID Ref": "={{ $('Parse_Receipt_JSON').item.json.session_id }}",
+            "Bank Name": "={{ $('Parse_Receipt_JSON').item.json.bank_name }}",
+            "Receipt Timestamp": "={{ $now.setZone('Africa/Lagos').toFormat(\"dd LLL yyyy, HH:mm:ss\") }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receipt Timestamp",
+              "displayName": "Receipt Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Session ID Ref",
+              "displayName": "Session ID Ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender Name",
+              "displayName": "Sender Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount NGN",
+              "displayName": "Amount NGN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bank Name",
+              "displayName": "Bank Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Phone",
+              "displayName": "Customer Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        -736
+      ],
+      "id": "76d1e1e6-543a-479d-9a66-910531f1c646",
+      "name": "Log_Pending_Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/message/sendText/olushola-wa",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "=\"⏳ *Receipt Received — Awaiting Bank Settlement*\\n\\nThank you! We received your transfer receipt for *₦{{ $('Parse_Receipt_JSON').item.json.amount_ngn.toLocaleString() }}* and are awaiting final bank credit confirmation. We will notify you as soon as it settles!\"",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        320,
+        -736
+      ],
+      "id": "a7495a7a-fd77-43e3-9a48-1fe96eccec2d",
+      "name": "Send_WhatsApp_Pending"
+    },
+    {
+      "parameters": {
+        "chatId": "737087541",
+        "text": "=\"⚠️ HOLD DISPATCH: {{ $('Parse_Receipt_JSON').item.json.sender_name }} submitted a receipt for ₦{{ $('Parse_Receipt_JSON').item.json.amount_ngn.toLocaleString() }}, but NO matching SMS/Email credit alert has arrived yet!\"",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        544,
+        -736
+      ],
+      "id": "af62ca04-42d1-41b0-9b51-b339d0bcd71f",
+      "name": "Send a text message1",
+      "webhookId": "fab716b4-0882-4121-9977-c5580e45d0d4",
+      "credentials": {
+        "telegramApi": {
+          "id": "msQEQ7YqJxG9ba9Z",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "RECEIPT",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "RECEIPT",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -1456,
+        -288
+      ],
+      "id": "e7f77285-1d12-4e13-9fc7-d23461dda55f",
+      "name": "On form submission",
+      "webhookId": "33eff97a-5ed0-4e11-b50e-e6e2fe01ee1b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If_Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If_Image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Move Base64 String to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract_Receipt": {
+      "main": [
+        [
+          {
+            "node": "Parse_Receipt_JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Base64 String to File": {
+      "main": [
+        [
+          {
+            "node": "Extract_Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse_Receipt_JSON": {
+      "main": [
+        [
+          {
+            "node": "Check_Duplicate_Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_Duplicate_Receipt": {
+      "main": [
+        [
+          {
+            "node": "Is_New_Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is_New_Receipt": {
+      "main": [
+        [
+          {
+            "node": "Wait_For_Settlement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait_For_Settlement": {
+      "main": [
+        [
+          {
+            "node": "Find_Matching_Bank_Credit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find_Matching_Bank_Credit": {
+      "main": [
+        [
+          {
+            "node": "Is_Settled_In_Bank",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is_Settled_In_Bank": {
+      "main": [
+        [
+          {
+            "node": "Mark_Credit_Claimed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log_Pending_Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark_Credit_Claimed": {
+      "main": [
+        [
+          {
+            "node": "Log_Verified_Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log_Verified_Order": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Notify_Merchant_Settled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log_Pending_Order": {
+      "main": [
+        [
+          {
+            "node": "Send_WhatsApp_Pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send_WhatsApp_Pending": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d05a93d0-0240-40a6-9dff-6a33c1dafd1f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "4vSxXsomdom4GGAy",
+  "tags": []
+}
