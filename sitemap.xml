@@ -1,43 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org"
-        xmlns:image="http://google.com">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://olusholaautomation.com.ng/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://olusholaautomation.com.ng</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/whatsapp-ai-agent.png</image:loc> 
       <image:title>Multimodal WhatsApp AI Sales and Booking Agent by Olushola David Omoshowon</image:title>
-      <image:caption>n8n workflow automating WhatsApp text, voice notes, images, and Google Calendar bookings</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
-      <image:title>Two-Lock AI Bank Transfer and Receipt Verifier by Olushola David Omoshowon</image:title>
-      <image:caption>n8n anti-fraud workflow matching transfer screenshots against real SMS and email bank alerts</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/ai-sales-agent.png</image:loc> 
       <image:title>24/7 Web AI Sales and Discovery Call Agent by Olushola David Omoshowon</image:title>
-      <image:caption>Embedded n8n AI chatbot booking Google Meet discovery calls automatically</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/finance-ledger.png</image:loc> 
       <image:title>Multimodal AI Receipt Auditor and Ledger by Olushola David Omoshowon</image:title>
-      <image:caption>Gemini Vision expense receipt parser and duplicate blocker in n8n</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/lead-intake.png</image:loc> 
       <image:title>Zero-Latency Client Lead Intake and AI Roadmap Engine by Olushola David Omoshowon</image:title>
-      <image:caption>Automated lead scoring, AI roadmap generation, and Brevo SMTP follow-up in n8n</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/event-suite.png</image:loc> 
       <image:title>3-Stage Event Registration and Door Check-In Suite by Olushola David Omoshowon</image:title>
-      <image:caption>End-to-end event registration approval, reminders, and mobile gate check-in in n8n</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://olusholaautomation.com.ng</image:loc>
+      <image:loc>https://olusholaautomation.com.ng/founder.jpg</image:loc> 
       <image:title>Olushola David Omoshowon — AI Workflow Automation Engineer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://olusholaautomation.com.ng/holiday-greeter.jpg</image:loc>
+      <image:title>Multi-Channel Seasonal and Community Broadcast Greeter n8n workflow by Olushola David Omoshowon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://olusholaautomation.com.ng/github-backup.jpg</image:loc>
+      <image:title>Automated n8n-to-GitHub Disaster Recovery Backup workflow by Olushola David Omoshowon</image:title>
     </image:image>
   </url>
 </urlset>
