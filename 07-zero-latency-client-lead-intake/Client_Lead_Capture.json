@@ -1,0 +1,385 @@
+{
+  "name": "Client-Lead-Capture",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "WORK WITH OLUSHOLA AUTOMATION",
+        "formDescription": "Tell me what repetitive task or business process you want to automate, and I'll send you a custom roadmap within 24 hours.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "WhatsApp / Phone Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company / Business Name"
+            },
+            {
+              "fieldLabel": "What do you want to automate?",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Estimated Budget",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Under ₦250k ($200)"
+                  },
+                  {
+                    "option": "₦250k – ₦750k ($200–$500)"
+                  },
+                  {
+                    "option": "₦750k+ ($500+)"
+                  },
+                  {
+                    "option": "Not sure yet"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thank you! I've received your automation request and will reach out via WhatsApp or email shortly."
+            }
+          },
+          "customCss": ":root {\n  --color-background-light: #060913;\n  --color-background-dark: #060913;\n  --color-card-bg: #0f172a;\n  --color-card-border: #1e293b;\n  --color-header: #f8fafc;\n  --color-label: #cbd5e1;\n  --color-input-border: #334155;\n  --color-input-bg: #060913;\n  --color-input-text: #f8fafc;\n  --color-focus-border: #3b82f6;\n  --color-submit-btn-bg: #2563eb;\n  --color-submit-btn-text: #ffffff;\n  --color-required: #3b82f6;\n}\n\nbody, .form-container {\n  background-color: #060913 !important;\n  background-image: radial-gradient(circle at top center, rgba(59, 130, 246, 0.14), transparent 55%) !important;\n  color: #f8fafc !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n}\n\n.form-card, form {\n  background-color: #0f172a !important;\n  border: 1px solid #1e293b !important;\n  border-top: 3px solid #3b82f6 !important;\n  border-radius: 18px !important;\n  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;\n  padding: 36px 32px !important;\n}\n\nh1::before, .form-title::before {\n  content: \"\";\n  display: block;\n  width: 64px;\n  height: 64px;\n  margin: 0 auto 14px auto;\n  border-radius: 14px;\n  background-image: url(\"https://olusholaautomation.com.ng/logo.png\");\n  background-size: cover;\n  background-position: center;\n  border: 1px solid rgba(59, 130, 246, 0.45);\n  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);\n}\n  content: \"AI & WORKFLOW AUTOMATION STUDIO\";\n  display: inline-block;\n  margin-bottom: 14px;\n  padding: 5px 14px;\n  border-radius: 99px;\n  background: rgba(59, 130, 246, 0.12);\n  border: 1px solid rgba(59, 130, 246, 0.35);\n  color: #60a5fa;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n}\n\nh1, .form-title {\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  text-align: center !important;\n  font-size: 1.55rem !important;\n  font-weight: 800 !important;\n  letter-spacing: -0.01em !important;\n  line-height: 1.25 !important;\n  background: linear-gradient(90deg, #ffffff 0%, #93c5fd 100%) !important;\n  -webkit-background-clip: text !important;\n  -webkit-text-fill-color: transparent !important;\n  margin-bottom: 10px !important;\n}\n\np, .form-description {\n  color: #94a3b8 !important;\n  font-size: 0.92rem !important;\n  line-height: 1.55 !important;\n  padding-bottom: 18px !important;\n  border-bottom: 1px solid #1e293b !important;\n  margin-bottom: 22px !important;\n}\n\nlabel {\n  color: #e2e8f0 !important;\n  font-size: 0.85rem !important;\n  font-weight: 600 !important;\n}\n\ninput, textarea, select {\n  background-color: #060913 !important;\n  border: 1px solid #334155 !important;\n  border-radius: 10px !important;\n  color: #f8fafc !important;\n  padding: 12px 14px !important;\n}\n\ninput:focus, textarea:focus, select:focus {\n  border-color: #3b82f6 !important;\n  outline: none !important;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;\n}\n\nbutton[type=\"submit\"], .submit-button {\n  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;\n  color: #ffffff !important;\n  border-radius: 10px !important;\n  font-weight: 700 !important;\n  padding: 14px 20px !important;\n  margin-top: 8px !important;\n}\n\nbutton[type=\"submit\"]:hover, .submit-button:hover {\n  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;\n}\n\n.n8n-link, footer, [class*=\"powered-by\"] {\n  display: none !important;\n}\n.form-card, form {\n  width: 100% !important;\n  max-width: 680px !important;\n  margin: 16px auto !important;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -752,
+        -256
+      ],
+      "id": "67080669-8d5d-4001-934b-fd178556ded6",
+      "name": "On form submission",
+      "webhookId": "c6933a5d-151d-4a6b-9e3b-aabc76c42fd1"
+    },
+    {
+      "parameters": {
+        "chatId": "737087541",
+        "text": "=<b>🚀 NEW AUDIT LEAD FROM A CLIENT</b>\n────────────\n\n<b>🆔 Lead ID:</b> <code>{{ $('Format Lead Data').item.json.leadId }}</code>\n\n<b>👤 Name:</b> {{ $('Format Lead Data').item.json['Full Name'] }}\n\n<b>🏢 Company:</b> {{ $('Format Lead Data').item.json['Company / Business Name'] || 'Not specified' }}\n\n<b>📧 Email:</b> {{ $('Format Lead Data').item.json['Email Address'] }}\n\n<b>📱 Phone:</b> <code>{{ $('Format Lead Data').item.json['WhatsApp / Phone Number'] }}</code>\n\n<b>💰 Budget:</b> {{ $('Format Lead Data').item.json['Estimated budget'] || 'Not sure yet' }}\n\n────────────\n\n<b>⚙️ What to Automate:</b>\n<i>{{ $('Format Lead Data').item.json['What do you want to automate?'] }}</i>\n\n────────────\n\n💬 <a href=\"{{ $('Format Lead Data').item.json.whatsappLink }}\">Tap to Chat on WhatsApp</a>\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        -256
+      ],
+      "id": "018134d3-3e25-4b5f-b67c-44e7a43ba3ff",
+      "name": "Send a text message",
+      "webhookId": "0fa4e68e-14fe-4a38-91a4-24e58bd08271",
+      "credentials": {
+        "telegramApi": {
+          "id": "Zd1CoOkjefEu5wAe",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Olushola Automation\" <updates@olusholaautomation.com.ng>",
+        "toEmail": "={{ $('Format Lead Data').item.json['Email Address'] }}",
+        "subject": "=We received your automation request, {{ $('On form submission').item.json['Full Name'] }}!",
+        "html": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f9; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background-color:#f4f6f9; padding:30px 15px;\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px; width:100%; background-color:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"background-color:#0f172a; padding:24px 32px; text-align:left;\">\n              <h1 style=\"margin:0; font-size:20px; color:#ffffff; letter-spacing:0.3px;\">Olushola Automation</h1>\n              <p style=\"margin:4px 0 0; font-size:13px; color:#94a3b8;\">Smart Workflow &amp; AI Automation Solutions</p>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:32px;\">\n              <p style=\"margin:0 0 16px; font-size:16px; line-height:1.6;\">\n                Hi <strong>{{ $('On form submission').item.json['Full Name'] }}</strong>,\n              </p>\n\n              <p style=\"margin:0 0 18px; font-size:15px; line-height:1.6; color:#374151;\">\n                Thank you for reaching out to <strong>Olushola Automation</strong>! We have received your automation request and are currently reviewing your details.\n              </p>\n\n              <!-- Summary Box -->\n              <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background-color:#f8fafc; border-left:4px solid #2563eb; border-radius:6px; margin:20px 0;\">\n                <tr>\n                  <td style=\"padding:16px 20px;\">\n                    <p style=\"margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:#64748b; font-weight:bold;\">\n                      Your Submitted Request\n                    </p>\n                    <p style=\"margin:0; font-size:14px; line-height:1.6; color:#1e293b; font-style:italic;\">\n                      \"{{ $('On form submission').item.json['What do you want to automate?'] }}\"\n                    </p>\n                  </td>\n                </tr>\n              </table>\n\n              <p style=\"margin:0 0 18px; font-size:15px; line-height:1.6; color:#374151;\">\n                \n              </p>\n<!-- Proposed AI Roadmap Box -->\n<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin:0 0 22px; background-color:#eff6ff; border-left:4px solid #2563eb; border-radius:8px;\">\n  <tr>\n    <td style=\"padding:18px 20px;\">\n      <p style=\"margin:0 0 10px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#1d4ed8;\">\n        ⚡ Your Preliminary Automation Roadmap\n      </p>\n      <ul style=\"margin:0; padding-left:18px; font-size:14px; line-height:1.65; color:#1e293b;\">\n        {{ $('Message a model').item.json.content.parts[0].text }}\n      </ul>\n    </td>\n  </tr>\n</table>\n\n<p style=\"margin:0 0 24px; font-size:15px; line-height:1.6; color:#374151;\">\n  I will reach out to you via WhatsApp (<strong>{{ $('Format Lead Data').item.json.cleanPhone }}</strong>) or email within <strong>24 hours</strong> to walk through these steps together. If you have any extra details or screenshots to share in the meantime, simply reply directly to this email.\n</p>\n\n\n              <p style=\"margin:0 0 24px; font-size:15px; line-height:1.6; color:#374151;\">\n                \n              </p>\n\n              <!-- CTA Button -->\n              <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" style=\"margin:0 0 28px;\">\n                <tr>\n                  <td style=\"background-color:#2563eb; border-radius:6px;\">\n                    <a href=\"https://olusholaautomation.com.ng/\" target=\"_blank\" style=\"display:inline-block; padding:12px 24px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;\">\n                      Visit Olushola Automation\n                    </a>\n                  </td>\n                </tr>\n              </table>\n\n              <p style=\"margin:0; font-size:15px; line-height:1.6; color:#1f2937;\">\n                Best regards,<br>\n                <strong>Olushola David Omoshowon</strong><br>\n                <span style=\"font-size:13px; color:#64748b;\">Founder, Olushola Automation</span>\n              </p>\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"background-color:#f8fafc; padding:18px 32px; border-top:1px solid #e2e8f0; text-align:center;\">\n              <p style=\"margin:0; font-size:12px; color:#64748b;\">\n                © 2026 Olushola Automation &bull; <a href=\"https://olushola-omoshowon.netlify.app/\" style=\"color:#2563eb; text-decoration:none;\">https://olusholaautomation.com.ng</a>\n              </p>\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n\n\n<!-- RCCG Chapel of Solution YAYA Email Signature -->\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"font-family: Arial, Helvetica, sans-serif; color: #1f2937; max-width: 560px; width: 100%; border-collapse: collapse; margin-top: 24px; border-top: 2px solid #e5e7eb; padding-top: 18px;\">\n  <tr>\n    <td style=\"padding-top: 18px;\">\n      <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width: 100%; border-collapse: collapse;\">\n        <tr>\n\n<!DOCTYPE html>\n<html>\n<body style=\"margin:20px; font-family: Arial, Helvetica, sans-serif;\">\n  <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 520px; border-collapse: collapse;\">\n    <tr>\n      <td style=\"padding-right: 16px; vertical-align: middle; border-right: 2px solid #2563eb;\">\n        <a href=\"https://olusholaautomation.com.ng\" target=\"_blank\" style=\"text-decoration: none;\">\n          <img src=\"https://olusholaautomation.com.ng/logo.png\" alt=\"Olushola Automation\" width=\"68\" height=\"68\" style=\"display: block; border-radius: 14px; border: 1px solid #1e293b;\" />\n        </a>\n      </td>\n      <td style=\"padding-left: 16px; vertical-align: middle;\">\n        <div style=\"font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 2px;\">\n          Olushola David Omoshowon\n        </div>\n        <div style=\"font-size: 13px; font-weight: 600; color: #2563eb; margin-bottom: 8px;\">\n          Founder &amp; AI Workflow Automation Engineer &bull; Olushola Automation\n        </div>\n        <div style=\"font-size: 12px; color: #475569; line-height: 1.6;\">\n          <strong style=\"color: #0f172a;\">Web:</strong> <a href=\"https://olusholaautomation.com.ng\" style=\"color: #2563eb; text-decoration: none;\">olusholaautomation.com.ng</a> &nbsp;|&nbsp;\n          <strong style=\"color: #0f172a;\">Email:</strong> <a href=\"mailto:updates@olusholaautomation.com.ng\" style=\"color: #2563eb; text-decoration: none;\">updates@olusholaautomation.com.ng</a><br />\n          <strong style=\"color: #0f172a;\">WhatsApp:</strong> <a href=\"https://wa.me\" style=\"color: #2563eb; text-decoration: none;\">+2349151039265</a> &nbsp;|&nbsp;\n          <strong style=\"color: #0f172a;\">LinkedIn:</strong> <a href=\"https://www.linkedin.com/company/olushola-automation\" style=\"color: #2563eb; text-decoration: none;\">Olushola Automation</a>\n        </div>\n        <div style=\"margin-top: 8px;\">\n          <a href=\"https://olusholaautomation.com.ng\" style=\"display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 11px; font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: 6px;\">\n            Book a Free 15-Min Automation Audit &rarr;\n          </a>\n        </div>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n\n         ",
+        "options": {
+          "appendAttribution": false,
+          "bccEmail": "sholadavid67@gmail.com; updates@olusholaaautomation.com.ng",
+          "replyTo": "updates@olusholaaautomation.com.ng"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        -256
+      ],
+      "id": "7396d56f-f7e3-4a62-90b0-b223cda91e2c",
+      "name": "Send an Email",
+      "webhookId": "547e45f4-a34d-4b65-abf4-df8caf896324",
+      "credentials": {
+        "smtp": {
+          "id": "WxwN39SNfmhfiVIb",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst rawPhone = String(input['WhatsApp / Phone Number'] || '').replace(/[^0-9]/g, '');\nconst cleanPhone = rawPhone.startsWith('0') ? '234' + rawPhone.slice(1) : rawPhone;\nconst leadId = 'OA-' + Math.floor(1000 + Math.random() * 9000);\n\nreturn [{\n  json: {\n    ...input,\n    leadId,\n    cleanPhone,\n    whatsappLink: 'https://wa.me/' + cleanPhone,\n    submittedAt: new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' })\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -528,
+        -256
+      ],
+      "id": "ff43cb34-34d6-4997-b9cb-3128a0704157",
+      "name": "Format Lead Data"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28",
+          "mode": "list",
+          "cachedResultName": "LEAD GENERATION FORM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full name": "={{ $json['Full Name'] }}",
+            "Email Address": "={{ $json['Email Address'] }}",
+            "Phone Number": "={{ $json['WhatsApp / Phone Number'] }}",
+            "Company / Business Name": "={{ $json['Company / Business Name'] }}",
+            "What to automate": "={{ $json['What do you want to automate?'] }}",
+            "Estimated budget": "={{ $json['Estimated Budget'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company / Business Name",
+              "displayName": "Company / Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What to automate",
+              "displayName": "What to automate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimated budget",
+              "displayName": "Estimated budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "toolCallId",
+              "displayName": "toolCallId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        -256
+      ],
+      "id": "4f451245-22cd-4a63-8235-659f0de36565",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are Olushola, founder of Olushola Automation. A prospect ({{ $('Format Lead Data').item.json['Full Name'] }}) from {{ $('Format Lead Data').item.json['Company / Business Name'] || 'their business' }} submitted this request: \"{{ $('Format Lead Data').item.json['What do you want to automate?'] }}\".\n\nWrite 3 short, high-impact bullet points explaining how we will build this automation using n8n and AI. Output clean HTML <li>...</li> tags ONLY (no markdown, no backticks, no <ul> wrapper).\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        -256
+      ],
+      "id": "737d5929-da10-46d4-90f5-cb73cb78032d",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Format Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2c78c88c-ed89-4cb0-93c1-9c8901ed18a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "RiayyTk5fBrvyplC",
+  "tags": []
+}
