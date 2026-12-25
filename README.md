@@ -1,6 +1,6 @@
 # Olushola Automation — Production n8n & Agentic AI Workflows
 
-**Engineered by [Olushola David Omoshowon](https://olusholaautomation.com.ng)**
+**Engineered by [Olushola David Omoshowon](https://olusholaautomation.com.ng)** 
 **Founder of [Olushola Automation](https://olusholaautomation.com.ng)**
 *AI Workflow Automation Engineer & Technical Educator | Lagos, Nigeria*
 
