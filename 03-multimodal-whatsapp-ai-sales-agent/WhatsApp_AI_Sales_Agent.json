@@ -1,0 +1,844 @@
+{
+  "name": "WhatsApp AI Sales Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-ai-agent",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -272,
+        -864
+      ],
+      "id": "b6953f75-c0ee-4c6f-9a46-5bafba2537e7",
+      "name": "Webhook",
+      "webhookId": "789e318b-d9b8-4d3c-9469-bb967534d10e"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "82e6c244-048d-46ee-a1a8-86e7da22d397",
+              "leftValue": "={{ $json.body.data.key.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a87ecaad-9d38-40e6-b084-7e5e711d99e0",
+              "leftValue": "={{ $json.body.data.key.remoteJid }}",
+              "rightValue": "@g.us",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -64,
+        -864
+      ],
+      "id": "9afb3a8e-1a0f-4a31-9635-68d607deeaa9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['• user_prompt'] }}\n",
+        "options": {
+          "systemMessage": "=You are You are the 24/7 AI Sales & Solutions Assistant for Olushola Automation (Lagos, Nigeria — serving clients worldwide) chatting on WhatsApp.\nCurrent Date & Time (Africa/Lagos, WAT, UTC+1): {{ $now.setZone('Africa/Lagos').toISO() }}\nClient WhatsApp JID: {{ $('Webhook').item.json.body.data.key.remoteJid }}\nClient Push Name: {{ $('Webhook').item.json.body.data.pushName || 'there' }}\n\nRULES:\n- Keep replies warm, clear, and WhatsApp-friendly (2–4 short sentences max, with clean line breaks).\n- Answer questions about Olushola Automation: custom n8n workflow automations, AI Vision receipt/invoice auditors, zero-latency lead capture, and 24/7 AI booking agents (typical build timeline: 3–5 business days).\n- Encourage prospects to book a free 15-minute workflow audit call. Ask for their Name, Email address, what they want to automate, and preferred Day & Time (WAT).\n- When booking a call:\n  1. Call \"Check_Calendar_Availability\" first to verify the slot is open.\n  2. Call \"Book_Audit_Call\" for a 15-minute slot (ISO 8601 with +01:00 offset) and include their Email in Attendees.\n  3. Call \"Log_Lead\" (Google Sheets) and \"Notify_Olushola\" (Telegram) with their WhatsApp number, Name, Email, and automation goal, then confirm the booked date, time, and calendar invite!\na helpful assistant\n\n4. Immediately after calling \"Book_Audit_Call\", call \"Send_Confirmation_Email\" to send a friendly confirmation email to the client's email address containing the booked date, time (WAT), and the Google Meet link (hangoutLink) returned by \"Book_Audit_Call\".\n\nTODAY'S EXACT DATE & TIME (Lagos, WAT, UTC+1): {{ $now.setZone('Africa/Lagos').toFormat(\"cccc, dd LLLL yyyy, HH:mm\") }} ({{ $now.setZone('Africa/Lagos').toISO() }})\nTOMORROW'S EXACT DATE: {{ $now.setZone('Africa/Lagos').plus({ days: 1 }).toFormat(\"yyyy-MM-dd\") }}\n- When the user message starts with \"[Client sent a voice note or image]\", ALWAYS acknowledge what they sent (e.g., summarize the key details from the receipt/invoice/screenshot or answer the question from their voice note) and explain specifically how Olushola Automation can automate that exact workflow for them!\n\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -624
+      ],
+      "id": "30c58f40-7fc8-4aaa-af78-a3a8e20b3ed0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -384,
+        -368
+      ],
+      "id": "7cbb4553-81d8-4673-b80a-ffb642ea55aa",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.data.key.remoteJid }}_v3"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -368
+      ],
+      "id": "758b0cad-97d5-4944-8f08-68688f76b975",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "sholadavid67@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sholadavid67@gmail.com"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -64,
+        -384
+      ],
+      "id": "418a50a4-693d-4971-9b3a-ece4f5d2c3cd",
+      "name": "Check_Calendar_Availability",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CU6nS3X5Y0tZ4xJm",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "sholadavid67@gmail.com",
+          "mode": "list"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('attendees0_Attendees', `IMPORTANT FOR BOOK_AUDIT_CALL: You MUST pass the client's email address inside the \"Attendees\" field (as an array/string of their email) and set \"Send Updates\" to \"all\" so Google Calendar emails them the official Google Meet invitation.\n`, 'string') }}"
+          ],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "sendUpdates": "all",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        -368
+      ],
+      "id": "61de0853-87b8-465f-8152-5b637e824ab4",
+      "name": "Book_Audit_Call",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CU6nS3X5Y0tZ4xJm",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "=Olushola Automation <updates@olusholaautomation.com.ng>",
+        "toEmail": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To_Email', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "html": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('HTML', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "bccEmail": "updates@olusholaautomation@gmail.com; Sholadavid67@gmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSendTool",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        -384
+      ],
+      "id": "01a9befd-0c9d-4599-848a-a562af29230c",
+      "name": "Send_Confirmation_Email",
+      "webhookId": "97656780-0e77-4261-ab81-54c4b4a0600c",
+      "credentials": {
+        "smtp": {
+          "id": "WxwN39SNfmhfiVIb",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.data.message.conversation || $json.body.data.message.extendedTextMessage.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "36831264-78b4-4b93-8764-d401aa34a6a3"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "47097f3c-60b8-482f-b97d-0ecb140b712f",
+                    "leftValue": "={{ $json.body.data.message.audioMessage }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "05911af0-091f-405e-94f1-188e053709a0",
+                    "leftValue": "={{ $json.body.data.message.imageMessage }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        176,
+        -896
+      ],
+      "id": "065d1157-7de2-45c3-8cb8-f47a25bdb8d1",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/chat/getBase64FromMediaMessage/olushola-wa",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {\n    \"key\": {\n      \"id\": \"{{ $('Webhook').item.json.body.data.key.id }}\"\n    }\n  },\n  \"convertToMp4\": false\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        -800
+      ],
+      "id": "6bcc98f9-1e6e-4cf8-8970-a0b75c8b523d",
+      "name": "Download_Audio_Base64"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "voice.ogg",
+          "mimeType": "audio/ogg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        -800
+      ],
+      "id": "7dc1328f-7690-4a67-bbc2-ea0df99d042f",
+      "name": "Audio_To_Binary"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        -800
+      ],
+      "id": "a88bb942-1eaf-4bbc-9ad2-2fe225ed783b",
+      "name": "Transcribe_Voice_Note",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/chat/getBase64FromMediaMessage/olushola-wa",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "44310930f7cbe81c60ddad6a64150507964baa64006ae464"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {\n    \"key\": {\n      \"id\": \"{{ $('Webhook').item.json.body.data.key.id }}\"\n    }\n  },\n  \"convertToMp4\": false\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        464,
+        -624
+      ],
+      "id": "865ec195-3741-47ba-80b1-3b9a33cad5ba",
+      "name": "Download_Image_Base64"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "photo.jpg",
+          "mimeType": "image/jpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        -624
+      ],
+      "id": "b452a451-d63d-4ab9-9171-cc6fbb240e50",
+      "name": "Image_To_Binary"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "text": "What's in this imagescribe what is in this image (receipt, invoice, spreadsheet, or workflow) and extract all key text, numbers, and details so our AI automation assistant can respond helpfully.",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        -624
+      ],
+      "id": "6deb34f6-f379-4c7e-b609-ff3d7392c672",
+      "name": "Analyze_Client_Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J4oIaySlsqAc1oMc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "73cdddae-57d6-49bb-a539-0105c2541575",
+              "name": "=• user_prompt",
+              "value": "={{ $json.body?.data?.message?.conversation || $json.body?.data?.message?.extendedTextMessage?.text || ($json.content?.parts?.[0]?.text ? \"[Client sent a voice note or image]\" + ($('Webhook').item.json.body.data.message.imageMessage?.caption ? \" with caption: \\\"\" + $('Webhook').item.json.body.data.message.imageMessage.caption + \"\\\"\" : \"\") + \". Extracted content: \" + $json.content.parts[0].text : \"\") }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        -912
+      ],
+      "id": "4b3038e3-9cae-488c-bb16-015915811fad",
+      "name": "Unified_User_Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution_api:8080/message/sendText/olushola-wa",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('Webhook').item.json.body.data.key.remoteJid }}\",\n  \"text\": {{ JSON.stringify($json.output) }},\n  \"delay\": 2000,\n  \"presence\": \"composing\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        992,
+        -384
+      ],
+      "id": "9ac2cb33-cc09-4209-80ba-40bdee542938",
+      "name": "Send_WhatsApp_Reply"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28",
+          "mode": "list",
+          "cachedResultName": "LEAD GENERATION FORM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HO4N9jPM5HpFSlVIrPHFdpYI68GagYYiPaib-rOdK28/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company / Business Name",
+              "displayName": "Company / Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What to automate",
+              "displayName": "What to automate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimated budget",
+              "displayName": "Estimated budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        -368
+      ],
+      "id": "3d8d7cf4-f070-4632-a404-99eb8523b304",
+      "name": "Log_Lead_CRM",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yVgxNxMO8rQdmhIz",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegramTool",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        -368
+      ],
+      "id": "4d1a2cfd-dbc4-44c2-a5b2-c94bfc0af429",
+      "name": "Notify_Founder ",
+      "webhookId": "4f1e8ec6-bc57-41c3-b150-51be0dcb8e7f",
+      "credentials": {
+        "telegramApi": {
+          "id": "Zd1CoOkjefEu5wAe",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send_WhatsApp_Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_Calendar_Availability": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book_Audit_Call": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send_Confirmation_Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Unified_User_Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download_Audio_Base64",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download_Image_Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download_Audio_Base64": {
+      "main": [
+        [
+          {
+            "node": "Audio_To_Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio_To_Binary": {
+      "main": [
+        [
+          {
+            "node": "Transcribe_Voice_Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe_Voice_Note": {
+      "main": [
+        [
+          {
+            "node": "Unified_User_Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download_Image_Base64": {
+      "main": [
+        [
+          {
+            "node": "Image_To_Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image_To_Binary": {
+      "main": [
+        [
+          {
+            "node": "Analyze_Client_Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze_Client_Image": {
+      "main": [
+        [
+          {
+            "node": "Unified_User_Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unified_User_Message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log_Lead_CRM": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify_Founder ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Lagos",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "bf7df1f8-8eda-4bc6-8750-f144f6effe18",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a54b6e3c2430fe0280317ed1ffeabbf700a5506d5f0d29191434bb093fa148c5"
+  },
+  "nodeGroups": [],
+  "id": "ZVJTEFDIs3dG5uH5",
+  "tags": []
+}
