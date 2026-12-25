@@ -42,3 +42,20 @@ This repository showcases production-grade **n8n automation workflows** and **mu
 ---
 
 *Need a custom AI agent or workflow automation built for your business? Visit [olusholaautomation.com.ng](https://olusholaautomation.com.ng) or reach out directly via [WhatsApp](https://wa.me) or email at updates@olusholaautomation.com.ng or sholadavid67@gmail.com.*
+
+---
+
+## About the Founder
+
+<img src="./founder.jpg" alt="Olushola David Omoshowon — Founder of Olushola Automation" width="140" align="left" style="border-radius:12px;margin-right:18px;" />
+
+**Olushola David Omoshowon** is an **AI Workflow Automation Engineer** and **Technical Educator** based in Lagos, Nigeria, holding a **B.Sc. in Computer Science** (Artificial Intelligence & Software Engineering coursework).
+
+Combining enterprise financial transaction security experience with hands-on systems engineering, he founded **[Olushola Automation](https://olusholaautomation.com.ng)** to help SMEs, agencies, and organizations replace repetitive manual operations with resilient, self-hosted AI agents, WhatsApp sales & booking systems, and Vision OCR payment-verification pipelines.
+
+* 🌐 **Website & Live AI Assistant:** [olusholaautomation.com.ng](https://olusholaautomation.com.ng)
+* 💼 **LinkedIn:** [Olushola David Omoshowon](https://linkedin.com)
+* 💬 **WhatsApp Direct:** [Chat on WhatsApp](https://wa.me)
+
+<br clear="all" />
+
