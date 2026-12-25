@@ -41,7 +41,7 @@ This repository showcases production-grade **n8n automation workflows** and **mu
 
 ---
 
-*Need a custom AI agent or workflow automation built for your business? Visit [olusholaautomation.com.ng](https://olusholaautomation.com.ng) or reach out directly via [WhatsApp](https://wa.me) or email at updates@olusholaautomation.com.ng or sholadavid67@gmail.com.*
+*Need a custom AI agent or workflow automation built for your business? Visit [olusholaautomation.com.ng](https://olusholaautomation.com.ng) or reach out directly via [WhatsApp](https://wa.me/2349151039265) or email at updates@olusholaautomation.com.ng or sholadavid67@gmail.com.*
 
 ---
 
